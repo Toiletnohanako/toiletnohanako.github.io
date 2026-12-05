@@ -15,22 +15,25 @@ body {
   font-family: "Silkscreen", sans-serif;
 }
 
-/* BACKGROUND VIDEO */
+/* BACKGROUND IMAGE */
 
-.background-video {
+.background-image {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   z-index: -2;
+
+  background-image: url("HanakoAndCat.JPG");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
 }
 
-.video-overlay {
+.background-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(217, 244, 245, 0.90);
   z-index: -1;
+
+  background: rgba(217, 244, 245, 0.72);
   pointer-events: none;
 }
 
@@ -94,15 +97,7 @@ body {
   width: 86%;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 90px 0 50px;
-}
-
-.page-label {
-  font-family: "Silkscreen", sans-serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #729ba6;
-  margin-bottom: 28px;
+  padding: 85px 0 100px;
 }
 
 h1 {
@@ -115,7 +110,6 @@ h1 {
 
 .japanese-title {
   margin-top: 10px;
-  font-family: "Silkscreen", sans-serif;
   font-size: 15px;
   letter-spacing: 4px;
   color: #729ba6;
@@ -135,7 +129,7 @@ h1 {
   margin: 0 auto;
   padding: 38px 42px;
 
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border-left: 2px solid rgba(49, 91, 115, 0.35);
 }
 
@@ -151,15 +145,6 @@ h1 {
 
 .about-text p:last-child {
   margin-bottom: 0;
-}
-
-/* ENDING */
-
-.ending {
-  text-align: center;
-  margin-top: 65px;
-  font-size: 22px;
-  color: #729ba6;
 }
 
 /* MOBILE */
@@ -205,5 +190,9 @@ h1 {
 
   .divider {
     margin: 28px 0 40px;
+  }
+
+  .background-image {
+    background-position: center center;
   }
 }
