@@ -10,43 +10,36 @@
 body.home-page {
     margin: 0;
     min-height: 100vh;
-
     background: #d9f4f5;
-
     position: relative;
     isolation: isolate;
-
     overflow-x: hidden;
 }
 
 
 /* ==========================================
-   BACKGROUND LAYERS
+   BACKGROUND
 ========================================== */
 
 .denpa-background {
     position: fixed;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     overflow: hidden;
     pointer-events: none;
-
     z-index: 0;
 }
 
 
 /* ==========================================
-   ORIGINAL BRAND ASCII
+   BRAND ASCII GRID
 ========================================== */
 
 .ascii-art {
     position: absolute;
 
     display: block;
-
     width: max-content;
     max-width: none;
 
@@ -54,7 +47,6 @@ body.home-page {
     padding: 0;
 
     white-space: pre;
-    overflow: visible;
 
     font-family:
         "MS Gothic",
@@ -62,100 +54,105 @@ body.home-page {
         monospace;
 
     font-size: clamp(9px, 0.85vw, 14px);
-
     font-weight: bold;
     line-height: 1.35;
-    letter-spacing: 0;
 
     color: #438f9e;
-    opacity: 0.20;
+    opacity: 0.23;
+
+    transform: scale(0.42);
+    transform-origin: top left;
 
     user-select: none;
     pointer-events: none;
 
+    animation: ascii-flicker 10s steps(1, end) infinite;
+}
+
+/* All ASCII copies share the same scale */
+
+.art-1 { animation-delay: -1s; }
+.art-2 { animation-delay: -2s; }
+.art-3 { animation-delay: -3s; }
+.art-4 { animation-delay: -4s; }
+.art-5 { animation-delay: -5s; }
+
+
+/* ==========================================
+   KAOMOJI GRID
+========================================== */
+
+.kaomoji-layer {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
     z-index: 2;
 
-    animation: signal-flicker 9s steps(1, end) infinite;
+    font-family: monospace;
+    color: #579da9;
+
+    opacity: 0.32;
+}
+
+.kaomoji-layer span {
+    position: absolute;
+    white-space: nowrap;
+}
+
+/* Four faces, evenly distributed */
+
+.face {
+    font-size: clamp(13px, 1.2vw, 17px);
+    letter-spacing: 1px;
+}
+
+.face-1 {
+    top: 29%;
+    left: 13%;
+}
+
+.face-2 {
+    top: 29%;
+    right: 13%;
+}
+
+.face-3 {
+    top: 61%;
+    left: 13%;
+}
+
+.face-4 {
+    top: 61%;
+    right: 13%;
 }
 
 
-/* Original ASCII position */
+/* Small matching symbols */
 
-#original-art {
-    left: 0;
-    top: 0;
+.symbol {
+    font-size: 17px;
+    color: #86aebd;
 }
 
-
-/* Main repetitions */
-
-.art-1,
-.art-2,
-.art-3,
-.art-4,
-.art-5,
-.art-6 {
-    transform: scale(0.42);
-    transform-origin: top left;
+.symbol-1 {
+    top: 30%;
+    left: 39%;
 }
 
-.art-2 {
-    animation-delay: -1.5s;
+.symbol-2 {
+    top: 30%;
+    right: 39%;
 }
 
-.art-3 {
-    animation-delay: -3s;
+.symbol-3 {
+    top: 62%;
+    left: 39%;
 }
 
-.art-4 {
-    animation-delay: -4.5s;
-}
-
-.art-5 {
-    animation-delay: -6s;
-}
-
-.art-6 {
-    animation-delay: -7.5s;
-}
-
-
-/* Smaller background repetitions */
-
-.art-7,
-.art-8,
-.art-9,
-.art-10,
-.art-11,
-.art-12 {
-    transform: scale(0.34);
-    transform-origin: top left;
-
-    opacity: 0.13;
-}
-
-.art-7 {
-    animation-delay: -2s;
-}
-
-.art-8 {
-    animation-delay: -3.5s;
-}
-
-.art-9 {
-    animation-delay: -5s;
-}
-
-.art-10 {
-    animation-delay: -6.5s;
-}
-
-.art-11 {
-    animation-delay: -1s;
-}
-
-.art-12 {
-    animation-delay: -4s;
+.symbol-4 {
+    top: 62%;
+    right: 39%;
 }
 
 
@@ -168,95 +165,42 @@ body.home-page {
 
     position: absolute;
     inset: 0;
-
     z-index: 0;
 
     background-image:
         linear-gradient(
-            rgba(91, 169, 173, 0.05) 1px,
+            rgba(91, 169, 173, 0.045) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(91, 169, 173, 0.05) 1px,
+            rgba(91, 169, 173, 0.045) 1px,
             transparent 1px
         );
 
     background-size: 7px 7px;
-
-    opacity: 0.35;
 }
 
 
 /* ==========================================
-   SPECIAL KAOMOJI DECORATION
+   GLITCH
 ========================================== */
 
-.denpa-background::after {
-    content:
-    "♡　　　　　　　　　　( ꩜ ᯅ ꩜;)⁭ ⁭　　　　　　　　　✧\A"
-    "　　　　✧　　　　　　　　　　　　　　♡\A"
-    "　(՞⸝⸝> ̫ <⸝⸝՞)　　　　　　　　　　　　　♡\A"
-    "　　　　　　　　　　✧　　　　　　　　　　　　\A"
-    "♡　　　　　　　　　　　　　　( ̳- ·̫ - ̳ˆ )◞\A"
-    "　　　　( ᵕ̩̩ㅅᵕ̩̩ )　　　　　　　　　　✧\A"
-    "✧　　　　　　　　　　♡　　　　　　　　　　　　♡\A"
-    "　　　　　૮꒰ ˶• ༝ •˶꒱ა　　　　　　　　　　✧";
-
-    position: absolute;
-    inset: 0;
-
-    z-index: 1;
-
-    white-space: pre;
-    overflow: hidden;
-
-    font-family:
-        "MS Gothic",
-        "Hiragino Kaku Gothic ProN",
-        monospace;
-
-    font-size: clamp(12px, 1vw, 15px);
-
-    line-height: 9;
-    letter-spacing: 2px;
-
-    color: #579da9;
-
-    opacity: 0.10;
-
-    text-shadow:
-        1px 0 rgba(130, 190, 205, 0.4),
-        -1px 0 rgba(190, 170, 220, 0.35);
-}
-
-
-/* ==========================================
-   GLITCH SIGNAL
-========================================== */
-
-@keyframes signal-flicker {
-
+@keyframes ascii-flicker {
     0%, 88%, 90%, 100% {
-        opacity: 0.20;
-        filter: brightness(1);
+        opacity: 0.23;
     }
 
     89% {
-        opacity: 0.07;
+        opacity: 0.09;
     }
 
     91% {
-        opacity: 0.30;
-        filter: brightness(1.5);
+        opacity: 0.31;
     }
 
     92% {
-        opacity: 0.12;
-    }
-
-    93% {
-        opacity: 0.20;
+        opacity: 0.16;
     }
 }
 
@@ -267,14 +211,12 @@ body.home-page {
 
 .home {
     position: relative;
-
     z-index: 3;
 
     min-height: 100vh;
 
     display: flex;
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
 
@@ -282,19 +224,15 @@ body.home-page {
 }
 
 
-/* ==========================================
-   LOGO
-========================================== */
+/* LOGO */
 
 .home-logo {
     width: min(52vw, 540px);
-
     margin-bottom: 55px;
 }
 
 .home-logo img {
     display: block;
-
     width: 100%;
     height: auto;
 }
@@ -308,17 +246,14 @@ body.home-page {
     width: min(52vw, 540px);
 
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     flex-wrap: nowrap;
+
     gap: 10px;
 
     font-family: "Silkscreen", monospace;
-
     font-size: clamp(14px, 1.5vw, 19px);
-
     font-weight: 700;
     letter-spacing: 1px;
 
@@ -327,15 +262,13 @@ body.home-page {
 
 .main-nav a {
     color: #315c78;
-
     text-decoration: none;
 
     transition:
         color 0.12s steps(2, end),
         text-shadow 0.12s steps(2, end);
 
-    text-shadow:
-        2px 2px 0 rgba(90, 160, 180, 0.15);
+    text-shadow: 2px 2px 0 rgba(90, 160, 180, 0.15);
 }
 
 .main-nav a:hover {
@@ -345,13 +278,10 @@ body.home-page {
         2px 0 #b6e9d9,
         -2px 0 #b6e9d9,
         0 2px #b6e9d9;
-
-    cursor: pointer;
 }
 
 .main-nav span {
     color: #78b9b5;
-
     font-family: "Silkscreen", monospace;
     font-size: 16px;
 }
@@ -365,23 +295,18 @@ body.home-page {
     margin-top: 55px;
 
     font-family: "Silkscreen", monospace;
-
     font-size: clamp(13px, 1.2vw, 16px);
-
     font-weight: 400;
     letter-spacing: 2px;
 
     color: #648e9e;
 
-    text-shadow:
-        2px 2px 0 rgba(100, 160, 180, 0.18);
+    text-shadow: 2px 2px 0 rgba(100, 160, 180, 0.18);
 
-    animation: dream-pixel-flicker 5s steps(1, end) infinite;
+    animation: dream-flicker 5s steps(1, end) infinite;
 }
 
-
-@keyframes dream-pixel-flicker {
-
+@keyframes dream-flicker {
     0%, 91%, 93%, 100% {
         opacity: 0.85;
         transform: translateX(0);
@@ -416,12 +341,9 @@ body.home-page {
 
     .main-nav {
         width: 95%;
-
         justify-content: center;
         flex-wrap: wrap;
-
         gap: 10px;
-
         font-size: 12px;
     }
 
@@ -436,8 +358,16 @@ body.home-page {
 
     .ascii-art {
         font-size: 7px;
+        transform: scale(0.36);
     }
 
+    .face {
+        font-size: 11px;
+    }
+
+    .symbol {
+        font-size: 13px;
+    }
 }
 
 
