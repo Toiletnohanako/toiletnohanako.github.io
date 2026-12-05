@@ -38,7 +38,7 @@ body {
 .site-header nav a {
     color: #315b73;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 1px;
     transition: opacity 0.2s;
 }
@@ -70,11 +70,11 @@ h1 {
 
 .intro {
     margin-top: 35px;
-    font-size: 11px;
-    line-height: 2.4;
+    font-size: 13px;
+    line-height: 2.5;
     letter-spacing: 1px;
     color: #729ba6;
-    max-width: 600px;
+    max-width: 750px;
 }
 
 
@@ -92,14 +92,14 @@ h1 {
 }
 
 .service-number {
-    font-size: 12px;
+    font-size: 14px;
     color: #729ba6;
     letter-spacing: 1px;
     margin-bottom: 25px;
 }
 
 .service-item h2 {
-    font-size: clamp(19px, 2.5vw, 27px);
+    font-size: clamp(21px, 2.5vw, 30px);
     line-height: 1.8;
     letter-spacing: 1px;
     color: #315b73;
@@ -107,15 +107,14 @@ h1 {
 }
 
 .service-description {
-    font-family: "Silkscreen", sans-serif;
-    font-size: 11px;
-    line-height: 2.7;
+    font-size: 14px;
+    line-height: 2.6;
     color: #315b73;
 }
 
 .service-note {
     margin-top: 30px;
-    font-size: 9px;
+    font-size: 11px;
     line-height: 2.5;
     letter-spacing: 0.5px;
     color: #729ba6;
@@ -130,17 +129,17 @@ h1 {
 }
 
 .open-title {
-    font-size: clamp(18px, 3vw, 25px);
+    font-size: clamp(20px, 3vw, 28px);
     letter-spacing: 1px;
     margin-bottom: 25px;
     color: #315b73;
 }
 
 .open-description {
-    font-size: 10px;
+    font-size: 13px;
     line-height: 2.8;
     color: #729ba6;
-    max-width: 650px;
+    max-width: 750px;
     margin: 0 auto 30px;
 }
 
@@ -148,7 +147,7 @@ h1 {
     display: inline-block;
     color: #315b73;
     text-decoration: none;
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 1px;
     border-bottom: 1px solid #729ba6;
     padding-bottom: 6px;
@@ -177,7 +176,7 @@ h1 {
     }
 
     .site-header nav a {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .services-container {
@@ -186,7 +185,7 @@ h1 {
     }
 
     .intro {
-        font-size: 9px;
+        font-size: 11px;
     }
 
     .service-grid {
@@ -196,10 +195,15 @@ h1 {
     }
 
     .service-item h2 {
-        font-size: 21px;
+        font-size: 23px;
     }
 
     .service-description {
+        font-size: 12px;
+        line-height: 2.5;
+    }
+
+    .service-note {
         font-size: 10px;
     }
 
@@ -208,6 +212,10 @@ h1 {
     }
 
     .open-description {
-        font-size: 9px;
+        font-size: 11px;
+    }
+
+    .open-collab a {
+        font-size: 11px;
     }
 }
