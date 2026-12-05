@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CONTACT — みゅみゅ回線</title>
-    <link rel="stylesheet" href="contact.css?v=1">
+    <link rel="stylesheet" href="contact.css?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
@@ -27,50 +27,98 @@
 
         <h1>CONTACT</h1>
 
-        <p class="intro">
-            HAVE A QUESTION OR A PROJECT IN MIND?
-        </p>
+        <p class="intro">SEND US A MESSAGE ♡</p>
 
-        <section class="contact-list">
+        <form
+            class="contact-form"
+            action="https://formsubmit.co/tlin7@berklee.edu"
+            method="POST"
+        >
 
-            <div class="contact-item">
-                <span class="contact-number">01 /</span>
-                <h2>LIVE SHOWS</h2>
-                <p>
-                    Interested in booking mewmewkaisen for a live performance,
-                    club night, festival, or music event?
-                </p>
+            <input type="hidden" name="_subject" value="New message from mewmewkaisen website">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://toiletnohanako.github.io/contact.html?sent=true">
+
+            <input type="text" name="_honey" class="honey-field" tabindex="-1" autocomplete="off">
+
+            <div class="form-group">
+                <label for="name">01 / NAME *</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Your name"
+                    required
+                >
             </div>
 
-            <div class="contact-item">
-                <span class="contact-number">02 /</span>
-                <h2>MUSIC COLLABORATIONS</h2>
-                <p>
-                    Open to featured appearances, collaborative tracks,
-                    remixes, and joint releases with other artists.
-                </p>
+            <div class="form-group">
+                <label for="email">02 / EMAIL ADDRESS *</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    required
+                >
             </div>
 
-            <div class="contact-item">
-                <span class="contact-number">03 /</span>
-                <h2>OTHER INQUIRIES</h2>
-                <p>
-                    Have another idea or an interesting project?
-                    We're open to unexpected collaborations.
-                </p>
+            <div class="form-group">
+                <label for="artist">03 / ARTIST OR ORGANIZATION</label>
+                <input
+                    type="text"
+                    id="artist"
+                    name="artist_or_organization"
+                    placeholder="Optional"
+                >
             </div>
 
-        </section>
+            <div class="form-group">
+                <label for="subject">04 / SUBJECT *</label>
+                <select id="subject" name="subject" required>
+                    <option value="" disabled selected>Select a topic</option>
+                    <option value="Live Show Booking">Live Show Booking</option>
+                    <option value="Music Collaboration">Music Collaboration</option>
+                    <option value="Remix / Feature">Remix / Feature</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
 
-        <section class="contact-bottom">
-            <h2>LET'S TALK!</h2>
-            <p>
-                FOR BOOKINGS, COLLABORATIONS, AND OTHER INQUIRIES.
+            <div class="form-group">
+                <label for="message">05 / MESSAGE *</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="7"
+                    placeholder="Tell us about your idea..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit">SEND MESSAGE →</button>
+
+            <p class="form-note">
+                THANK YOU FOR YOUR INTEREST IN MEWMEWKAISEN ♡
             </p>
-            <span class="coming-soon">CONTACT DETAILS COMING SOON ♡</span>
-        </section>
+
+        </form>
 
     </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("sent") === "true") {
+            const form = document.querySelector(".contact-form");
+            form.innerHTML = `
+                <div class="success-message">
+                    <h2>MESSAGE TRANSMITTED ♡</h2>
+                    <p>THANK YOU FOR REACHING OUT!</p>
+                    <a href="contact.html">SEND ANOTHER MESSAGE →</a>
+                </div>
+            `;
+        }
+    </script>
 
 </body>
 </html>
