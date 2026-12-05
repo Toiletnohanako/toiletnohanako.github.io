@@ -4,18 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>みゅみゅ回線</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="styles.css?v=16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body class="home-page">
-<!-- ASCII background: always behind the website content -->
 <div class="denpa-background" aria-hidden="true">
     <pre id="original-art" class="ascii-art">
-
 ｀　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　回回回回回回回回回回回　　　線　　　　　線
 　　みみみみ　　　　　　　　　　　　　　　　　　　　　　みみみみ　　　　　　　　　　　　　　　　　　　　回　　　　　　　　　回　　　線　線　線線線線線
 　　　　　み　　　　　　　　　　　　　ゅ　　　　　　　　　　　み　　　　　　　　　　　　　ゅ　　　　　　回　　　　　　　　　回　　線線　線　線　　　線
@@ -27,26 +23,26 @@
 み　み　　　　　み　　　　　　ゅ　　ゅゅゅ　　　　　み　み　　　　　み　　　　　　ゅ　　ゅゅゅ　　　　　回　　　　　　　　　回　　線　線線　線　線　線線
 みみ　　　　　み　　　　　　　　　　　ゅ　　　　　　みみ　　　　　み　　　　　　　　　　　ゅ　　　　　　回　　　　　　　　　回　　線　線　　線　線　線
 　　　　　みみ　　　　　　　　　　ゅゅ　　　　　　　　　　　　みみ　　　　　　　　　　ゅゅ　　　　　　　回回回回回回回回回回回　　　　線　線　線線　　線
+    </pre>
 </div>
 <main class="home">
-    <div class="home-logo">
-        <img src="mewmewkaisen.JPG" alt="mewmewkaisen logo">
-    </div>
-    <nav class="main-nav">
-        <a href="about.html">ABOUT</a>
-        <span>+</span>
-        <a href="music.html">MUSIC</a>
-        <span>+</span>
-        <a href="services.html">SERVICES</a>
-        <span>+</span>
-        <a href="contact.html">CONTACT</a>
-    </nav>
-    <div class="dream-text">IS THIS A DREAM?</div>
+<div class="home-logo">
+    <img src="mewmewkaisen.JPG" alt="mewmewkaisen logo">
+</div>
+<nav class="main-nav">
+    <a href="about.html">ABOUT</a>
+    <span>+</span>
+    <a href="music.html">MUSIC</a>
+    <span>+</span>
+    <a href="services.html">SERVICES</a>
+    <span>+</span>
+    <a href="contact.html">CONTACT</a>
+</nav>
+<div class="dream-text">IS THIS A DREAM?</div>
 </main>
 <script>
     const original = document.getElementById("original-art");
     const background = document.querySelector(".denpa-background");
-
     const positions = [
         ["art-1", "0%", "0%"],
         ["art-2", "48%", "0%"],
@@ -61,7 +57,6 @@
         ["art-11", "25%", "80%"],
         ["art-12", "72%", "80%"]
     ];
-
     positions.forEach(([className, left, top]) => {
         const copy = original.cloneNode(true);
         copy.removeAttribute("id");
