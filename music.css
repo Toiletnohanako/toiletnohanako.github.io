@@ -168,14 +168,36 @@ h2 {
     margin-top: 40px;
 }
 
-.live-placeholder {
+.live-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px;
+    align-items: start;
+}
+
+.live-item {
     width: 100%;
-    min-height: 230px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 11px;
+}
+
+.live-item video {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    background: transparent;
+}
+
+.live-item h3 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 22px;
+    margin-bottom: 12px;
+    color: #315b73;
+}
+
+.live-date {
+    font-size: 10px;
     letter-spacing: 1px;
     color: #729ba6;
 }
@@ -229,8 +251,12 @@ h2 {
         margin: 75px 0;
     }
 
-    .live-placeholder {
-        min-height: 160px;
-        font-size: 9px;
+    .live-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .live-item video {
+        max-width: 100%;
     }
 }
