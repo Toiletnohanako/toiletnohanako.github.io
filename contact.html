@@ -9,7 +9,6 @@
 </head>
 
 <body>
-
     <header class="site-header">
         <a href="index.html" class="site-logo">
             <img src="mewmewkaisen.JPG" alt="mewmewkaisen">
@@ -38,7 +37,6 @@
             <input type="hidden" name="_subject" value="New message from mewmewkaisen website">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_next" value="https://toiletnohanako.github.io/contact.html?sent=true">
-
             <input type="text" name="_honey" class="honey-field" tabindex="-1" autocomplete="off">
 
             <div class="form-group">
@@ -79,7 +77,6 @@
                     <option value="" disabled selected>Select a topic</option>
                     <option value="Live Show Booking">Live Show Booking</option>
                     <option value="Music Collaboration">Music Collaboration</option>
-                    <option value="Remix / Feature">Remix / Feature</option>
                     <option value="Other">Other</option>
                 </select>
             </div>
@@ -110,6 +107,7 @@
 
         if (params.get("sent") === "true") {
             const form = document.querySelector(".contact-form");
+
             form.innerHTML = `
                 <div class="success-message">
                     <h2>MESSAGE TRANSMITTED ♡</h2>
