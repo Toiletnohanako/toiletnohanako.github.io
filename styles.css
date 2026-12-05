@@ -27,7 +27,7 @@ body.home-page {
 /* LOGO */
 
 .home-logo {
-    width: min(60vw, 750px);
+    width: min(75vw, 950px);
     margin-bottom: 65px;
 }
 
