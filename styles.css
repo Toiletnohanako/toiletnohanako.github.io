@@ -1,6 +1,6 @@
 /* ==========================================
    MEWMEWKAISEN
-   DENPA INTERNET / YUME NIKKI
+   DENPA / RETRO INTERNET / GLITCH
 ========================================== */
 
 * {
@@ -18,7 +18,7 @@ body.home-page {
 
 
 /* ==========================================
-   BACKGROUND
+   BACKGROUND FIELD
 ========================================== */
 
 .denpa-background {
@@ -33,13 +33,13 @@ body.home-page {
 
 
 /* ==========================================
-   BRAND ASCII GRID
+   ORIGINAL ASCII ART
 ========================================== */
 
 .ascii-art {
     position: absolute;
-
     display: block;
+
     width: max-content;
     max-width: none;
 
@@ -56,116 +56,142 @@ body.home-page {
     font-size: clamp(9px, 0.85vw, 14px);
     font-weight: bold;
     line-height: 1.35;
+    letter-spacing: 0;
 
     color: #438f9e;
-    opacity: 0.23;
-
-    transform: scale(0.42);
-    transform-origin: top left;
 
     user-select: none;
     pointer-events: none;
-
-    animation: ascii-flicker 10s steps(1, end) infinite;
 }
 
-/* All ASCII copies share the same scale */
-
-.art-1 { animation-delay: -1s; }
-.art-2 { animation-delay: -2s; }
-.art-3 { animation-delay: -3s; }
-.art-4 { animation-delay: -4s; }
-.art-5 { animation-delay: -5s; }
+/* Original is used as a template */
+#original-art {
+    display: none;
+}
 
 
 /* ==========================================
-   KAOMOJI GRID
+   REPEATED ASCII FIELD
+========================================== */
+
+.ascii-copy {
+    transform: scale(var(--copy-scale));
+    transform-origin: top left;
+
+    opacity: var(--copy-opacity);
+
+    animation: signal-glitch 9s steps(1, end) infinite;
+
+    will-change: opacity, transform, filter;
+}
+
+
+/* ==========================================
+   KAOMOJI LAYER
 ========================================== */
 
 .kaomoji-layer {
     position: absolute;
     inset: 0;
 
-    pointer-events: none;
     z-index: 2;
+    pointer-events: none;
 
-    font-family: monospace;
     color: #579da9;
-
-    opacity: 0.32;
+    opacity: 0.38;
 }
 
 .kaomoji-layer span {
     position: absolute;
     white-space: nowrap;
+    font-family: monospace;
 }
 
-/* Four faces, evenly distributed */
-
 .face {
-    font-size: clamp(13px, 1.2vw, 17px);
+    font-size: clamp(12px, 1.05vw, 17px);
     letter-spacing: 1px;
 }
 
 .face-1 {
-    top: 29%;
-    left: 13%;
+    top: 12%;
+    left: 14%;
 }
 
 .face-2 {
-    top: 29%;
-    right: 13%;
+    top: 24%;
+    right: 8%;
 }
 
 .face-3 {
-    top: 61%;
-    left: 13%;
+    top: 43%;
+    left: 5%;
 }
 
 .face-4 {
-    top: 61%;
+    top: 57%;
     right: 13%;
 }
 
-
-/* Small matching symbols */
-
-.symbol {
-    font-size: 17px;
-    color: #86aebd;
+.face-5 {
+    top: 74%;
+    left: 17%;
 }
 
-.symbol-1 {
-    top: 30%;
-    left: 39%;
-}
-
-.symbol-2 {
-    top: 30%;
-    right: 39%;
-}
-
-.symbol-3 {
-    top: 62%;
-    left: 39%;
-}
-
-.symbol-4 {
-    top: 62%;
-    right: 39%;
+.face-6 {
+    top: 88%;
+    right: 8%;
 }
 
 
 /* ==========================================
-   PIXEL TEXTURE
+   SMALL SYMBOLS
+========================================== */
+
+.symbol {
+    font-size: 16px;
+    color: #83aeba;
+}
+
+.symbol-1 {
+    top: 8%;
+    left: 51%;
+}
+
+.symbol-2 {
+    top: 29%;
+    left: 36%;
+}
+
+.symbol-3 {
+    top: 47%;
+    right: 29%;
+}
+
+.symbol-4 {
+    top: 66%;
+    left: 47%;
+}
+
+.symbol-5 {
+    top: 81%;
+    right: 35%;
+}
+
+.symbol-6 {
+    top: 94%;
+    left: 70%;
+}
+
+
+/* ==========================================
+   PIXEL GRID TEXTURE
 ========================================== */
 
 .denpa-background::before {
     content: "";
-
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: 1;
 
     background-image:
         linear-gradient(
@@ -183,24 +209,24 @@ body.home-page {
 
 
 /* ==========================================
-   GLITCH
+   GLITCH EFFECT
 ========================================== */
 
-@keyframes ascii-flicker {
-    0%, 88%, 90%, 100% {
-        opacity: 0.23;
+@keyframes signal-glitch {
+    0%, 86%, 89%, 100% {
+        opacity: var(--copy-opacity);
+        filter: none;
+        transform: scale(var(--copy-scale)) translateX(0);
     }
 
-    89% {
-        opacity: 0.09;
+    87% {
+        opacity: calc(var(--copy-opacity) * 0.35);
+        transform: scale(var(--copy-scale)) translateX(3px);
     }
 
-    91% {
-        opacity: 0.31;
-    }
-
-    92% {
-        opacity: 0.16;
+    88% {
+        filter: hue-rotate(35deg);
+        transform: scale(var(--copy-scale)) translateX(-2px);
     }
 }
 
@@ -224,7 +250,9 @@ body.home-page {
 }
 
 
-/* LOGO */
+/* ==========================================
+   LOGO
+========================================== */
 
 .home-logo {
     width: min(52vw, 540px);
@@ -358,15 +386,14 @@ body.home-page {
 
     .ascii-art {
         font-size: 7px;
-        transform: scale(0.36);
     }
 
     .face {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .symbol {
-        font-size: 13px;
+        font-size: 12px;
     }
 }
 
@@ -376,10 +403,8 @@ body.home-page {
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
-    .ascii-art,
+    .ascii-copy,
     .dream-text {
         animation: none;
     }
-
 }
