@@ -1,9 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Mono:wght@400;500&display=swap');
 
+/* RESET */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
 }
 
 body.home-page {
@@ -13,110 +19,110 @@ body.home-page {
     font-family: 'DM Mono', monospace;
 }
 
-/* HOME */
+/* MAIN PAGE */
 
 .home {
+    width: 100%;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;
+    padding: 50px 24px;
+    overflow: hidden;
 }
 
 /* LOGO */
 
 .home-logo {
-    width: min(75vw, 950px);
-    margin-bottom: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60vw !important;
+    max-width: 900px !important;
+    min-width: 0;
+    margin: 0 auto 65px;
 }
 
 .home-logo img {
     display: block;
-    width: 100%;
-    height: auto;
-    image-rendering: auto;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    object-fit: contain;
 }
 
 /* NAVIGATION */
 
 .main-nav {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 22px;
+    margin-top: 0;
 }
 
 .main-nav a {
     color: #e8f3ff;
     text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 2px;
-    transition: color 0.15s;
-}
-
-.main-nav a:hover {
-    color: #4d91ff;
-}
-
-.main-nav span {
-    color: #4d91ff;
-    font-size: 10px;
-}
-
-/* DREAM TEXT */
-
-.dream-text {
-    margin-top: 100px;
-    color: #789dcc;
     font-family: 'Press Start 2P', monospace;
     font-size: 10px;
     letter-spacing: 1px;
+    transition: color 0.2s ease;
 }
 
-/* SUBPAGES */
-
-.subpage {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 45px 35px;
+.main-nav a:hover {
+    color: #729bff;
 }
 
-.back {
-    display: inline-block;
-    margin-bottom: 80px;
-    color: #e8f3ff;
-    text-decoration: none;
-    font-size: 12px;
+.main-nav span {
+    color: #729bff;
+    font-size: 10px;
 }
 
-.subpage h1 {
-    font-size: 24px;
-    font-weight: normal;
-    letter-spacing: 3px;
-    margin-bottom: 40px;
+/* TAGLINE */
+
+.dream-text {
+    margin-top: 85px;
+    color: #91a9d7;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* PIXEL DETAILS */
+
+::selection {
+    background: #729bff;
+    color: #101522;
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
 
+    .home {
+        padding: 35px 18px;
+    }
+
     .home-logo {
-        margin-bottom: 55px;
+        width: 85vw !important;
+        max-width: none !important;
+        margin-bottom: 50px;
     }
 
     .main-nav {
-        gap: 13px;
+        gap: 12px;
     }
 
     .main-nav a {
-        font-size: 10px;
-    }
-
-    .dream-text {
-        margin-top: 75px;
         font-size: 8px;
     }
 
+    .dream-text {
+        margin-top: 65px;
+        font-size: 8px;
+    }
 }
