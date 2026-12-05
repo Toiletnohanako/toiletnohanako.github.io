@@ -5,12 +5,11 @@
 }
 
 body {
-    min-height: 100vh;
     background: #d9f4f5;
     color: #315b73;
-    font-family: "Silkscreen", sans-serif;
+    font-family: 'Silkscreen', sans-serif;
+    min-height: 100vh;
 }
-
 
 /* HEADER */
 
@@ -19,8 +18,8 @@ body {
     min-height: 105px;
     padding: 18px 5%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
 }
 
 .site-logo img {
@@ -39,16 +38,15 @@ body {
     color: #315b73;
     text-decoration: none;
     font-size: 12px;
-    letter-spacing: 1px;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s ease;
 }
 
 .site-header nav a:hover {
-    opacity: 0.5;
+    opacity: 0.55;
 }
 
 .site-header nav a.active {
-    color: #789da7;
+    opacity: 0.55;
 }
 
 
@@ -58,106 +56,114 @@ body {
     width: 84%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 65px 0 120px;
+    padding: 65px 0 70px;
 }
 
-h1 {
+.music-container > h1 {
     font-size: clamp(48px, 8vw, 76px);
     letter-spacing: 5px;
-    line-height: 1.3;
-    color: #315b73;
+    font-weight: 400;
+    line-height: 1.2;
 }
 
 
 /* SECTION TITLES */
 
-h2 {
-    font-size: 15px;
+.releases-section,
+.live-section {
+    margin-top: 65px;
+}
+
+.releases-section h2,
+.live-section h2 {
+    font-size: 16px;
+    font-weight: 400;
     letter-spacing: 1px;
-    margin-bottom: 45px;
-    color: #729ba6;
-}
-
-.releases-section {
-    margin-top: 75px;
+    margin-bottom: 38px;
 }
 
 
-/* RELEASES */
+/* MUSIC RELEASES */
 
 .release {
     display: flex;
     align-items: center;
     gap: 42px;
-    margin-bottom: 55px;
+    margin-bottom: 48px;
 }
 
 .release-art {
-    width: 190px;
-    height: 190px;
+    width: 220px;
     flex-shrink: 0;
 }
 
 .release-art img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     display: block;
 }
 
+.release-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
 .release-info h3 {
-    font-size: 15px;
-    line-height: 2;
-    margin-bottom: 14px;
-    color: #315b73;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+    margin-bottom: 12px;
 }
 
 .release-date {
     font-size: 10px;
-    letter-spacing: 1px;
     color: #729ba6;
+    letter-spacing: 1px;
     margin-bottom: 22px;
 }
 
 .release-info a {
-    font-size: 10px;
     color: #315b73;
     text-decoration: none;
-    letter-spacing: 0.5px;
+    font-size: 11px;
     border-bottom: 1px solid #729ba6;
     padding-bottom: 5px;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s ease;
 }
 
 .release-info a:hover {
-    opacity: 0.5;
+    opacity: 0.55;
 }
 
 
-/* SYSTEM UPDATE */
+/* SYSTEM UPDATE - UNCHANGED */
 
 .system-update {
-    margin: 85px 0 105px;
+    margin-top: 65px;
+    padding: 30px 0;
+    border-top: 1px dashed #91b9c1;
+    border-bottom: 1px dashed #91b9c1;
     text-align: center;
 }
 
 .update-title {
-    font-size: clamp(19px, 3vw, 27px);
+    font-size: clamp(17px, 3vw, 25px);
     letter-spacing: 2px;
-    margin-bottom: 18px;
-    animation: blink 1.8s steps(2, start) infinite;
+    margin-bottom: 15px;
+    animation: updateBlink 1.8s steps(2, start) infinite;
 }
 
 .update-subtitle {
     font-size: 10px;
-    letter-spacing: 1px;
     color: #729ba6;
+    letter-spacing: 1px;
     line-height: 2;
 }
 
-@keyframes blink {
-    to {
-        visibility: hidden;
+@keyframes updateBlink {
+    50% {
+        opacity: 0.4;
     }
 }
 
@@ -165,14 +171,15 @@ h2 {
 /* LIVE FOOTAGE */
 
 .live-section {
-    margin-top: 40px;
+    margin-top: 85px;
 }
 
 .live-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 55px;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 65px;
+    max-width: 950px;
+    margin: 0 auto;
 }
 
 .live-item {
@@ -182,24 +189,64 @@ h2 {
 .live-item video {
     display: block;
     width: 100%;
-    max-width: 360px;
-    aspect-ratio: 9 / 16;
+    height: auto;
+    max-height: 560px;
+    background: #c5e8eb;
     object-fit: contain;
-    background: transparent;
 }
 
 .live-item h3 {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 20px;
     letter-spacing: 1px;
-    margin-top: 22px;
-    margin-bottom: 12px;
-    color: #315b73;
 }
 
 .live-date {
     font-size: 10px;
-    letter-spacing: 1px;
     color: #729ba6;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* INSTAGRAM */
+
+.instagram-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0 22px;
+}
+
+.instagram-footer a {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #426b83;
+    opacity: 0.75;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.instagram-footer svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.instagram-footer .instagram-dot {
+    fill: currentColor;
+    stroke: none;
+}
+
+.instagram-footer a:hover {
+    opacity: 1;
+    transform: translateY(-3px);
 }
 
 
@@ -209,54 +256,99 @@ h2 {
 
     .site-header {
         flex-direction: column;
-        gap: 22px;
-        padding: 20px 5%;
+        padding: 18px 5%;
+        gap: 18px;
+    }
+
+    .site-logo img {
+        width: 85px;
     }
 
     .site-header nav {
-        gap: 17px;
-        flex-wrap: wrap;
-        justify-content: center;
+        gap: 15px;
     }
 
     .site-header nav a {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .music-container {
         width: 88%;
-        padding-top: 45px;
+        padding: 55px 0 45px;
+    }
+
+    .music-container > h1 {
+        font-size: 48px;
+    }
+
+    .releases-section,
+    .live-section {
+        margin-top: 50px;
+    }
+
+    .releases-section h2,
+    .live-section h2 {
+        font-size: 12px;
+        margin-bottom: 28px;
     }
 
     .release {
         gap: 20px;
-        align-items: flex-start;
+        margin-bottom: 38px;
     }
 
     .release-art {
-        width: 115px;
-        height: 115px;
+        width: 38%;
     }
 
     .release-info h3 {
         font-size: 11px;
     }
 
-    .release-date,
+    .release-date {
+        font-size: 8px;
+        margin-bottom: 15px;
+    }
+
     .release-info a {
-        font-size: 9px;
+        font-size: 8px;
     }
 
     .system-update {
-        margin: 75px 0;
+        margin-top: 45px;
+        padding: 25px 0;
+    }
+
+    .update-title {
+        font-size: 16px;
+    }
+
+    .update-subtitle {
+        font-size: 8px;
+    }
+
+    .live-section {
+        margin-top: 65px;
     }
 
     .live-grid {
-        grid-template-columns: 1fr;
         gap: 45px;
     }
 
     .live-item video {
-        max-width: 100%;
+        max-height: 420px;
+    }
+
+    .live-item h3 {
+        font-size: 12px;
+        margin-top: 15px;
+    }
+
+    .live-date {
+        font-size: 9px;
+    }
+
+    .instagram-footer {
+        padding: 20px 0 18px;
     }
 }
