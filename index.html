@@ -41,17 +41,28 @@
 <script>
     const original = document.getElementById("original-art");
     const background = document.querySelector(".denpa-background");
-    const layers = [
-        "art-upper",
-        "art-right",
-        "art-bottom",
-        "art-left",
-        "art-small"
+
+    const positions = [
+        ["art-1", "0%", "0%"],
+        ["art-2", "48%", "0%"],
+        ["art-3", "0%", "32%"],
+        ["art-4", "48%", "32%"],
+        ["art-5", "0%", "64%"],
+        ["art-6", "48%", "64%"],
+        ["art-7", "25%", "16%"],
+        ["art-8", "72%", "16%"],
+        ["art-9", "25%", "48%"],
+        ["art-10", "72%", "48%"],
+        ["art-11", "25%", "80%"],
+        ["art-12", "72%", "80%"]
     ];
-    layers.forEach(className => {
+
+    positions.forEach(([className, left, top]) => {
         const copy = original.cloneNode(true);
         copy.removeAttribute("id");
         copy.classList.add(className);
+        copy.style.left = left;
+        copy.style.top = top;
         background.appendChild(copy);
     });
 </script>
