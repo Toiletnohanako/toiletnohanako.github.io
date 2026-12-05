@@ -3,23 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>みゅみゅ回線</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=23">
+    <link rel="stylesheet" href="styles.css?v=25">
 </head>
 
 <body class="home-page">
 
-    <!-- BACKGROUND -->
     <div class="denpa-background" aria-hidden="true">
 
-        <!-- ORIGINAL BRAND ASCII -->
+        <!-- ORIGINAL MEWMEWKAISEN ASCII -->
         <pre id="original-art" class="ascii-art">
 ｀　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　回回回回回回回回回回回　　　線　　　　　線
 　　みみみみ　　　　　　　　　　　　　　　　　　　　　　みみみみ　　　　　　　　　　　　　　　　　　　　回　　　　　　　　　回　　　線　線　線線線線線
@@ -34,19 +31,21 @@
 　　　　　みみ　　　　　　　　　　ゅゅ　　　　　　　　　　　　みみ　　　　　　　　　　ゅゅ　　　　　　　回回回回回回回回回回回　　　　線　線　線線　　線
         </pre>
 
-        <!-- KAOMOJI DECORATION -->
+        <!-- KAOMOJI -->
         <div class="kaomoji-layer">
-
             <span class="face face-1">( ꩜ ᯅ ꩜;)</span>
             <span class="face face-2">(՞⸝⸝> ̫ <⸝⸝՞)</span>
             <span class="face face-3">( ̳- ·̫ - ̳ˆ )◞</span>
             <span class="face face-4">( ᵕ̩̩ㅅᵕ̩̩ )</span>
+            <span class="face face-5">૮꒰ ˶• ༝ •˶꒱ა</span>
+            <span class="face face-6">( Ꙭ )</span>
 
             <span class="symbol symbol-1">♡</span>
             <span class="symbol symbol-2">✧</span>
-            <span class="symbol symbol-3">✧</span>
+            <span class="symbol symbol-3">⋆</span>
             <span class="symbol symbol-4">♡</span>
-
+            <span class="symbol symbol-5">✧</span>
+            <span class="symbol symbol-6">｡</span>
         </div>
 
     </div>
@@ -74,32 +73,51 @@
     </main>
 
 
-    <!-- ORDERED ASCII GRID -->
+    <!-- FULL-SCREEN ASCII REPEAT SYSTEM -->
     <script>
         const original = document.getElementById("original-art");
         const background = document.querySelector(".denpa-background");
 
-        const positions = [
-            ["art-1", "50%", "4%"],
-            ["art-2", "0%", "36%"],
-            ["art-3", "50%", "36%"],
-            ["art-4", "0%", "68%"],
-            ["art-5", "50%", "68%"]
+        const placements = [
+            ["-5%",  "-3%",  "0.34", "0.17"],
+            ["27%",  "-1%",  "0.25", "0.12"],
+            ["58%",  "2%",   "0.32", "0.16"],
+            ["87%",  "5%",   "0.27", "0.13"],
+
+            ["8%",   "17%",  "0.25", "0.13"],
+            ["39%",  "21%",  "0.33", "0.15"],
+            ["72%",  "16%",  "0.24", "0.12"],
+
+            ["-7%",  "34%",  "0.30", "0.15"],
+            ["25%",  "39%",  "0.24", "0.11"],
+            ["57%",  "33%",  "0.34", "0.16"],
+            ["88%",  "39%",  "0.25", "0.13"],
+
+            ["6%",   "53%",  "0.27", "0.13"],
+            ["37%",  "57%",  "0.32", "0.15"],
+            ["69%",  "51%",  "0.25", "0.12"],
+
+            ["-4%",  "70%",  "0.34", "0.16"],
+            ["29%",  "75%",  "0.25", "0.12"],
+            ["60%",  "69%",  "0.30", "0.15"],
+            ["91%",  "76%",  "0.24", "0.12"],
+
+            ["10%",  "88%",  "0.28", "0.14"],
+            ["43%",  "91%",  "0.32", "0.15"],
+            ["76%",  "87%",  "0.25", "0.12"]
         ];
 
-        original.classList.add("art-original");
-        original.style.left = "0%";
-        original.style.top = "4%";
-
-        positions.forEach(([className, left, top]) => {
+        placements.forEach(([left, top, scale, opacity], index) => {
             const copy = original.cloneNode(true);
 
             copy.removeAttribute("id");
-            copy.classList.remove("art-original");
-            copy.classList.add(className);
+            copy.classList.add("ascii-copy");
 
             copy.style.left = left;
             copy.style.top = top;
+            copy.style.setProperty("--copy-scale", scale);
+            copy.style.setProperty("--copy-opacity", opacity);
+            copy.style.animationDelay = `${index * -0.65}s`;
 
             background.appendChild(copy);
         });
