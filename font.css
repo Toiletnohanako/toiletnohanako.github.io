@@ -1,23 +1,26 @@
 @font-face {
     font-family: "Silkscreen";
-    src: url("Silkscreen-Regular.ttf") format("truetype");
+    src: url("/Silkscreen-Regular.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
+    font-display: block;
 }
 
 @font-face {
     font-family: "Silkscreen";
-    src: url("Silkscreen-Bold.ttf") format("truetype");
+    src: url("/Silkscreen-Bold.ttf") format("truetype");
     font-weight: 700;
     font-style: normal;
+    font-display: block;
 }
 
 html,
 body,
+html *,
 body *,
-button,
 input,
+textarea,
 select,
-textarea {
+button {
     font-family: "Silkscreen", sans-serif !important;
 }
