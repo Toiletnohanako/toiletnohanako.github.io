@@ -38,10 +38,10 @@ body.home-page {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 60vw !important;
-    max-width: 900px !important;
+    width: 38vw !important;
+    max-width: 480px !important;
     min-width: 0;
-    margin: 0 auto 65px;
+    margin: 0 auto 55px;
 }
 
 .home-logo img {
