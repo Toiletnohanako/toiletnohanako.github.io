@@ -1,324 +1,455 @@
 /* ==========================================
-MEWMEWKAISEN
-RETRO RPG / DENPA INTERNET WORLD
+   MEWMEWKAISEN
+   DENPA INTERNET / YUME NIKKI
 ========================================== */
 
 * {
     box-sizing: border-box;
-    }
-
-/* ==========================================
-PAGE BASE
-========================================== */
-
-body.home-page {
-margin: 0;
-min-height: 100vh;
-background: #d9f4f5;
-position: relative;
-isolation: isolate;
-overflow-x: hidden;
 }
 
+body.home-page {
+    margin: 0;
+    min-height: 100vh;
+
+    background: #d9f4f5;
+
+    position: relative;
+    isolation: isolate;
+
+    overflow-x: hidden;
+}
+
+
 /* ==========================================
-ASCII BACKGROUND
+   BACKGROUND LAYERS
 ========================================== */
 
 .denpa-background {
-position: fixed;
-inset: 0;
-width: 100%;
-height: 100%;
-overflow: hidden;
-pointer-events: none;
-z-index: 0;
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 0;
 }
 
-/* Original ASCII artwork */
-
-.ascii-art {
-position: absolute;
-display: block;
-width: max-content;
-max-width: none;
-
-margin: 0;
-padding: 0;
-white-space: pre;
-overflow: visible;
-font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", monospace;
-font-size: clamp(9px, 0.85vw, 14px);
-font-weight: bold;
-line-height: 1.35;
-letter-spacing: 0;
-color: #438f9e;
-opacity: 0.13;
-user-select: none;
-pointer-events: none;
-animation: character-glitch 8s steps(1, end) infinite;
-
-}
 
 /* ==========================================
-BACKGROUND TILE ARRANGEMENT
-Keep the pattern consistent and spacious
+   ORIGINAL BRAND ASCII
 ========================================== */
 
-.art-1 {
-transform: scale(0.42);
-transform-origin: top left;
+.ascii-art {
+    position: absolute;
+
+    display: block;
+
+    width: max-content;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    white-space: pre;
+    overflow: visible;
+
+    font-family:
+        "MS Gothic",
+        "Hiragino Kaku Gothic ProN",
+        monospace;
+
+    font-size: clamp(9px, 0.85vw, 14px);
+
+    font-weight: bold;
+    line-height: 1.35;
+    letter-spacing: 0;
+
+    color: #438f9e;
+    opacity: 0.20;
+
+    user-select: none;
+    pointer-events: none;
+
+    z-index: 2;
+
+    animation: signal-flicker 9s steps(1, end) infinite;
+}
+
+
+/* Original ASCII position */
+
+#original-art {
+    left: 0;
+    top: 0;
+}
+
+
+/* Main repetitions */
+
+.art-1,
+.art-2,
+.art-3,
+.art-4,
+.art-5,
+.art-6 {
+    transform: scale(0.42);
+    transform-origin: top left;
 }
 
 .art-2 {
-transform: scale(0.42);
-transform-origin: top left;
-animation-delay: -2s;
+    animation-delay: -1.5s;
 }
 
 .art-3 {
-transform: scale(0.42);
-transform-origin: top left;
-animation-delay: -4s;
+    animation-delay: -3s;
 }
 
 .art-4 {
-transform: scale(0.42);
-transform-origin: top left;
-animation-delay: -6s;
+    animation-delay: -4.5s;
 }
 
 .art-5 {
-transform: scale(0.42);
-transform-origin: top left;
-animation-delay: -1s;
+    animation-delay: -6s;
 }
 
 .art-6 {
-transform: scale(0.42);
-transform-origin: top left;
-animation-delay: -3s;
+    animation-delay: -7.5s;
+}
+
+
+/* Smaller background repetitions */
+
+.art-7,
+.art-8,
+.art-9,
+.art-10,
+.art-11,
+.art-12 {
+    transform: scale(0.34);
+    transform-origin: top left;
+
+    opacity: 0.13;
 }
 
 .art-7 {
-transform: scale(0.34);
-transform-origin: top left;
-opacity: 0.09;
-animation-delay: -5s;
+    animation-delay: -2s;
 }
 
 .art-8 {
-transform: scale(0.34);
-transform-origin: top left;
-opacity: 0.09;
-animation-delay: -7s;
+    animation-delay: -3.5s;
 }
 
 .art-9 {
-transform: scale(0.34);
-transform-origin: top left;
-opacity: 0.09;
-animation-delay: -2.5s;
+    animation-delay: -5s;
 }
 
 .art-10 {
-transform: scale(0.34);
-transform-origin: top left;
-opacity: 0.09;
-animation-delay: -4.5s;
+    animation-delay: -6.5s;
 }
 
 .art-11 {
-transform: scale(0.34);
-transform-origin: top left;
-opacity: 0.09;
-animation-delay: -6.5s;
+    animation-delay: -1s;
 }
 
 .art-12 {
-transform: scale(0.34);
-transform-origin: top left;
-opacity: 0.09;
-animation-delay: -1.5s;
+    animation-delay: -4s;
 }
 
+
 /* ==========================================
-GLITCH SIGNAL
+   PIXEL TEXTURE
 ========================================== */
 
-@keyframes character-glitch {
-0%, 82%, 84%, 100% {
-filter: brightness(1);
+.denpa-background::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(91, 169, 173, 0.05) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(91, 169, 173, 0.05) 1px,
+            transparent 1px
+        );
+
+    background-size: 7px 7px;
+
+    opacity: 0.35;
 }
 
-83% {
-    filter: brightness(0.75);
-}
-85% {
-    filter: brightness(1.35);
-}
-86% {
-    filter: brightness(0.9);
-}
-87% {
-    filter: brightness(1.1);
-}
-
-}
 
 /* ==========================================
-MAIN CONTENT
+   SPECIAL KAOMOJI DECORATION
+========================================== */
+
+.denpa-background::after {
+    content:
+    "♡　　　　　　　　　　( ꩜ ᯅ ꩜;)⁭ ⁭　　　　　　　　　✧\A"
+    "　　　　✧　　　　　　　　　　　　　　♡\A"
+    "　(՞⸝⸝> ̫ <⸝⸝՞)　　　　　　　　　　　　　♡\A"
+    "　　　　　　　　　　✧　　　　　　　　　　　　\A"
+    "♡　　　　　　　　　　　　　　( ̳- ·̫ - ̳ˆ )◞\A"
+    "　　　　( ᵕ̩̩ㅅᵕ̩̩ )　　　　　　　　　　✧\A"
+    "✧　　　　　　　　　　♡　　　　　　　　　　　　♡\A"
+    "　　　　　૮꒰ ˶• ༝ •˶꒱ა　　　　　　　　　　✧";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    white-space: pre;
+    overflow: hidden;
+
+    font-family:
+        "MS Gothic",
+        "Hiragino Kaku Gothic ProN",
+        monospace;
+
+    font-size: clamp(12px, 1vw, 15px);
+
+    line-height: 9;
+    letter-spacing: 2px;
+
+    color: #579da9;
+
+    opacity: 0.10;
+
+    text-shadow:
+        1px 0 rgba(130, 190, 205, 0.4),
+        -1px 0 rgba(190, 170, 220, 0.35);
+}
+
+
+/* ==========================================
+   GLITCH SIGNAL
+========================================== */
+
+@keyframes signal-flicker {
+
+    0%, 88%, 90%, 100% {
+        opacity: 0.20;
+        filter: brightness(1);
+    }
+
+    89% {
+        opacity: 0.07;
+    }
+
+    91% {
+        opacity: 0.30;
+        filter: brightness(1.5);
+    }
+
+    92% {
+        opacity: 0.12;
+    }
+
+    93% {
+        opacity: 0.20;
+    }
+}
+
+
+/* ==========================================
+   MAIN CONTENT
 ========================================== */
 
 .home {
-position: relative;
-z-index: 2;
+    position: relative;
 
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-padding: 50px 20px;
+    z-index: 3;
 
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 20px;
 }
 
+
 /* ==========================================
-LOGO
+   LOGO
 ========================================== */
 
 .home-logo {
-width: min(52vw, 540px);
-margin-bottom: 55px;
+    width: min(52vw, 540px);
+
+    margin-bottom: 55px;
 }
 
 .home-logo img {
-display: block;
-width: 100%;
-height: auto;
+    display: block;
+
+    width: 100%;
+    height: auto;
 }
 
+
 /* ==========================================
-NAVIGATION — PIXEL RPG STYLE
+   NAVIGATION
 ========================================== */
 
 .main-nav {
-width: min(52vw, 540px);
+    width: min(52vw, 540px);
 
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-wrap: nowrap;
-gap: 10px;
-font-family: "Silkscreen", monospace;
-font-size: clamp(14px, 1.5vw, 19px);
-font-weight: 700;
-letter-spacing: 1px;
-color: #426b83;
+    display: flex;
 
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: nowrap;
+    gap: 10px;
+
+    font-family: "Silkscreen", monospace;
+
+    font-size: clamp(14px, 1.5vw, 19px);
+
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #426b83;
 }
 
 .main-nav a {
-color: #315c78;
-text-decoration: none;
+    color: #315c78;
 
-transition:
-    color 0.12s steps(2, end),
-    text-shadow 0.12s steps(2, end);
-text-shadow: 2px 2px 0 rgba(90, 160, 180, 0.15);
+    text-decoration: none;
 
+    transition:
+        color 0.12s steps(2, end),
+        text-shadow 0.12s steps(2, end);
+
+    text-shadow:
+        2px 2px 0 rgba(90, 160, 180, 0.15);
 }
 
 .main-nav a:hover {
-color: #55a99e;
+    color: #55a99e;
 
-text-shadow:
-    2px 0 #b6e9d9,
-    -2px 0 #b6e9d9,
-    0 2px #b6e9d9;
-cursor: pointer;
+    text-shadow:
+        2px 0 #b6e9d9,
+        -2px 0 #b6e9d9,
+        0 2px #b6e9d9;
 
+    cursor: pointer;
 }
 
 .main-nav span {
-color: #78b9b5;
-font-family: “Silkscreen”, monospace;
-font-size: 16px;
+    color: #78b9b5;
+
+    font-family: "Silkscreen", monospace;
+    font-size: 16px;
 }
 
+
 /* ==========================================
-IS THIS A DREAM?
+   DREAM TEXT
 ========================================== */
 
 .dream-text {
-margin-top: 55px;
+    margin-top: 55px;
 
-font-family: "Silkscreen", monospace;
-font-size: clamp(13px, 1.2vw, 16px);
-font-weight: 400;
-letter-spacing: 2px;
-color: #648e9e;
-text-shadow: 2px 2px 0 rgba(100, 160, 180, 0.18);
-animation: dream-pixel-flicker 5s steps(1, end) infinite;
+    font-family: "Silkscreen", monospace;
 
+    font-size: clamp(13px, 1.2vw, 16px);
+
+    font-weight: 400;
+    letter-spacing: 2px;
+
+    color: #648e9e;
+
+    text-shadow:
+        2px 2px 0 rgba(100, 160, 180, 0.18);
+
+    animation: dream-pixel-flicker 5s steps(1, end) infinite;
 }
+
 
 @keyframes dream-pixel-flicker {
-0%, 91%, 93%, 100% {
-opacity: 0.85;
-transform: translateX(0);
+
+    0%, 91%, 93%, 100% {
+        opacity: 0.85;
+        transform: translateX(0);
+    }
+
+    92% {
+        opacity: 0.35;
+        transform: translateX(1px);
+    }
+
+    94% {
+        opacity: 1;
+        transform: translateX(-1px);
+    }
 }
 
-92% {
-    opacity: 0.35;
-    transform: translateX(1px);
-}
-94% {
-    opacity: 1;
-    transform: translateX(-1px);
-}
-
-}
 
 /* ==========================================
-MOBILE
+   MOBILE
 ========================================== */
 
 @media (max-width: 600px) {
 
-.home {
-    padding: 35px 15px;
-}
-.home-logo {
-    width: min(82vw, 400px);
-    margin-bottom: 40px;
-}
-.main-nav {
-    width: 95%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12px;
-}
-.main-nav span {
-    font-size: 12px;
-}
-.dream-text {
-    margin-top: 45px;
-    font-size: 11px;
-}
-.ascii-art {
-    font-size: 7px;
-}
+    .home {
+        padding: 35px 15px;
+    }
+
+    .home-logo {
+        width: min(82vw, 400px);
+        margin-bottom: 40px;
+    }
+
+    .main-nav {
+        width: 95%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+        font-size: 12px;
+    }
+
+    .main-nav span {
+        font-size: 12px;
+    }
+
+    .dream-text {
+        margin-top: 45px;
+        font-size: 11px;
+    }
+
+    .ascii-art {
+        font-size: 7px;
+    }
 
 }
+
 
 /* ==========================================
-ACCESSIBILITY
+   REDUCED MOTION
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-.ascii-art,
-.dream-text {
-animation: none;
-}
+
+    .ascii-art,
+    .dream-text {
+        animation: none;
+    }
+
 }
