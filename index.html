@@ -3,15 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>みゅみゅ回線</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css?v=21">
 </head>
+
 <body class="home-page">
-<div class="denpa-background" aria-hidden="true">
-    <pre id="original-art" class="ascii-art">
+
+    <!-- BACKGROUND WORLD -->
+    <div class="denpa-background" aria-hidden="true">
+
+        <!-- ORIGINAL BRAND ASCII ART -->
+        <pre id="original-art" class="ascii-art">
 ｀　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　回回回回回回回回回回回　　　線　　　　　線
 　　みみみみ　　　　　　　　　　　　　　　　　　　　　　みみみみ　　　　　　　　　　　　　　　　　　　　回　　　　　　　　　回　　　線　線　線線線線線
 　　　　　み　　　　　　　　　　　　　ゅ　　　　　　　　　　　み　　　　　　　　　　　　　ゅ　　　　　　回　　　　　　　　　回　　線線　線　線　　　線
@@ -23,48 +32,70 @@
 み　み　　　　　み　　　　　　ゅ　　ゅゅゅ　　　　　み　み　　　　　み　　　　　　ゅ　　ゅゅゅ　　　　　回　　　　　　　　　回　　線　線線　線　線　線線
 みみ　　　　　み　　　　　　　　　　　ゅ　　　　　　みみ　　　　　み　　　　　　　　　　　ゅ　　　　　　回　　　　　　　　　回　　線　線　　線　線　線
 　　　　　みみ　　　　　　　　　　ゅゅ　　　　　　　　　　　　みみ　　　　　　　　　　ゅゅ　　　　　　　回回回回回回回回回回回　　　　線　線　線線　　線
-    </pre>
-</div>
-<main class="home">
-<div class="home-logo">
-    <img src="mewmewkaisen.JPG" alt="mewmewkaisen logo">
-</div>
-<nav class="main-nav">
-    <a href="about.html">ABOUT</a>
-    <span>+</span>
-    <a href="music.html">MUSIC</a>
-    <span>+</span>
-    <a href="services.html">SERVICES</a>
-    <span>+</span>
-    <a href="contact.html">CONTACT</a>
-</nav>
-<div class="dream-text">IS THIS A DREAM?</div>
-</main>
-<script>
-    const original = document.getElementById("original-art");
-    const background = document.querySelector(".denpa-background");
-    const positions = [
-        ["art-1", "0%", "0%"],
-        ["art-2", "48%", "0%"],
-        ["art-3", "0%", "32%"],
-        ["art-4", "48%", "32%"],
-        ["art-5", "0%", "64%"],
-        ["art-6", "48%", "64%"],
-        ["art-7", "25%", "16%"],
-        ["art-8", "72%", "16%"],
-        ["art-9", "25%", "48%"],
-        ["art-10", "72%", "48%"],
-        ["art-11", "25%", "80%"],
-        ["art-12", "72%", "80%"]
-    ];
-    positions.forEach(([className, left, top]) => {
-        const copy = original.cloneNode(true);
-        copy.removeAttribute("id");
-        copy.classList.add(className);
-        copy.style.left = left;
-        copy.style.top = top;
-        background.appendChild(copy);
-    });
-</script>
+        </pre>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="home">
+
+        <div class="home-logo">
+            <img src="mewmewkaisen.JPG" alt="mewmewkaisen logo">
+        </div>
+
+        <nav class="main-nav">
+            <a href="about.html">ABOUT</a>
+            <span>+</span>
+            <a href="music.html">MUSIC</a>
+            <span>+</span>
+            <a href="services.html">SERVICES</a>
+            <span>+</span>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+        <div class="dream-text">IS THIS A DREAM?</div>
+
+    </main>
+
+
+    <!-- ASCII REPEATING SYSTEM -->
+    <script>
+        const original = document.getElementById("original-art");
+        const background = document.querySelector(".denpa-background");
+
+        const positions = [
+            ["art-1", "0%", "0%"],
+            ["art-2", "48%", "0%"],
+
+            ["art-3", "0%", "32%"],
+            ["art-4", "48%", "32%"],
+
+            ["art-5", "0%", "64%"],
+            ["art-6", "48%", "64%"],
+
+            ["art-7", "25%", "16%"],
+            ["art-8", "72%", "16%"],
+
+            ["art-9", "25%", "48%"],
+            ["art-10", "72%", "48%"],
+
+            ["art-11", "25%", "80%"],
+            ["art-12", "72%", "80%"]
+        ];
+
+        positions.forEach(([className, left, top]) => {
+            const copy = original.cloneNode(true);
+
+            copy.removeAttribute("id");
+            copy.classList.add(className);
+
+            copy.style.left = left;
+            copy.style.top = top;
+
+            background.appendChild(copy);
+        });
+    </script>
+
 </body>
 </html>
