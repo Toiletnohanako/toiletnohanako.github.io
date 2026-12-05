@@ -1,31 +1,143 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Mono:wght@400;500&display=swap');
 
+/* RESET */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+}
+
 body.home-page {
-    background: #101522;
-    color: #e8f3ff;
+    background: #d9f4f5;
+    color: #376b91;
     min-height: 100vh;
     font-family: 'DM Mono', monospace;
+    overflow: hidden;
+    position: relative;
 }
+
+/* =================================
+   RETRO INTERNET / DENPA BACKGROUND
+================================= */
+
+body.home-page::before {
+    content:
+        "MEWMEWKAISEN みゅみゅ回線 ﾐｭﾐｭ 001010 夢 ░░ 0xFF ☆\A"
+        "みゅみゅ回線 MEWMEWKAISEN ﾐｭ 0101 ▸ SIGNAL 夢 001\A"
+        "░░ 0x01 MEWMEWKAISEN みゅ みゅみゅ回線 ░ 010101\A"
+        "ﾐｭﾐｭ 夢 みゅみゅ回線 0xFF MEWMEWKAISEN ▸ 0101\A"
+        "MEWMEWKAISEN ░░ みゅみゅ回線 ﾐｭ 夢 101010 ◇\A"
+        "010101 みゅみゅ回線 MEWMEWKAISEN ▸ ﾐｭﾐｭ ░░\A"
+        "夢 0xFF ﾐｭﾐｭ MEWMEWKAISEN みゅみゅ回線 0010\A"
+        "みゅみゅ回線 ░░ MEWMEWKAISEN 010101 夢 ▸\A"
+        "ﾐｭ ﾐｭ 0x01 みゅみゅ回線 MEWMEWKAISEN ░░ ☆\A"
+        "MEWMEWKAISEN 夢 0101 みゅみゅ回線 ▸ 0xFF\A"
+        "░ みゅみゅ回線 ﾐｭﾐｭ 101010 MEWMEWKAISEN ◇\A"
+        "0xFF MEWMEWKAISEN みゅみゅ回線 夢 ░░ 0101\A"
+        "みゅ ﾐｭ 010101 MEWMEWKAISEN ▸ みゅみゅ回線\A"
+        "MEWMEWKAISEN ░ 夢 0x01 みゅみゅ回線 ﾐｭﾐｭ";
+
+    white-space: pre;
+    position: fixed;
+    inset: -30%;
+    width: 160%;
+    height: 160%;
+
+    pointer-events: none;
+    z-index: 0;
+
+    font-family: monospace;
+    font-size: 15px;
+    line-height: 4;
+    letter-spacing: 4px;
+
+    color: #368ca7;
+    opacity: 0.13;
+
+    transform: rotate(-8deg);
+    animation: character-drift 55s linear infinite;
+
+    user-select: none;
+}
+
+/* SECOND CHARACTER LAYER */
+
+body.home-page .home::before {
+    content:
+        "みゅみゅ回線 0xFF ﾐｭ 夢 MEWMEWKAISEN ░░\A"
+        "010101 ▸ MEWMEWKAISEN みゅ ﾐｭﾐｭ ◇\A"
+        "ﾐｭﾐｭ みゅみゅ回線 0101 夢 ░░\A"
+        "MEWMEWKAISEN 0x01 ▸ みゅみゅ回線";
+
+    white-space: pre;
+    position: fixed;
+    inset: -10%;
+    width: 120%;
+    height: 120%;
+
+    pointer-events: none;
+    z-index: -1;
+
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 8;
+    letter-spacing: 7px;
+
+    color: #83b9a7;
+    opacity: 0.10;
+
+    animation: character-float 38s ease-in-out infinite alternate;
+    user-select: none;
+}
+
+/* PIXEL TEXTURE */
+
+body.home-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,0.20) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.20) 1px, transparent 1px);
+
+    background-size: 8px 8px;
+    opacity: 0.22;
+}
+
+/* =================================
+   MAIN LAYOUT
+================================= */
 
 .home {
     min-height: 100vh;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     padding: 45px 20px;
+
+    position: relative;
+    z-index: 1;
 }
 
 /* LOGO */
+
 .home-logo {
     width: min(43vw, 440px);
     margin-bottom: 55px;
+
+    position: relative;
+    z-index: 2;
 }
 
 .home-logo img {
@@ -36,44 +148,106 @@ body.home-page {
 }
 
 /* NAVIGATION */
+
 .main-nav {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
+
     gap: 20px;
+
+    position: relative;
+    z-index: 2;
 }
 
 .main-nav a {
-    color: #e8f3ff;
+    color: #315e80;
     text-decoration: none;
+
     font-family: 'Press Start 2P', monospace;
     font-size: 10px;
     letter-spacing: 1px;
-    transition: color 0.2s;
+
+    transition: color 0.2s ease;
 }
 
 .main-nav a:hover {
-    color: #69d9ed;
+    color: #16a9a7;
+    text-shadow: 1px 1px 0 #ffffff;
 }
 
 .main-nav span {
-    color: #69d9ed;
+    color: #70bcb3;
     font-size: 10px;
 }
 
 /* DREAM TEXT */
+
 .dream-text {
     margin-top: 85px;
-    color: #8da8d5;
+
+    color: #6499ae;
+
     font-family: 'Press Start 2P', monospace;
     font-size: 10px;
     letter-spacing: 1px;
     text-align: center;
+
+    position: relative;
+    z-index: 2;
+
+    animation: text-signal 5s steps(2, end) infinite;
 }
 
-/* MOBILE */
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes character-drift {
+    from {
+        transform: translate3d(0, 0, 0) rotate(-8deg);
+    }
+
+    to {
+        transform: translate3d(-65px, 45px, 0) rotate(-8deg);
+    }
+}
+
+@keyframes character-float {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(25px, -35px, 0);
+    }
+}
+
+@keyframes text-signal {
+    0%, 90%, 100% {
+        opacity: 1;
+    }
+
+    92% {
+        opacity: 0.55;
+    }
+
+    95% {
+        opacity: 0.85;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
 @media (max-width: 600px) {
+
+    body.home-page {
+        overflow-y: auto;
+    }
+
     .home {
         padding: 30px 15px;
     }
@@ -95,5 +269,20 @@ body.home-page {
     .dream-text {
         margin-top: 65px;
         font-size: 8px;
+    }
+
+    body.home-page::before {
+        font-size: 11px;
+        opacity: 0.10;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    body.home-page::before,
+    body.home-page .home::before,
+    .dream-text {
+        animation: none;
     }
 }
