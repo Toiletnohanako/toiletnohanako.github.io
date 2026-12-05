@@ -11,6 +11,21 @@ color: #315b73;
 font-family: “Silkscreen”, sans-serif;
 }
 
+/* FONT */
+
+h1,
+.intro,
+.site-header nav a,
+.contact-form,
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.contact-form button,
+.form-note,
+.success-message {
+font-family: “Silkscreen”, sans-serif;
+}
+
 /* HEADER */
 
 .site-header {
