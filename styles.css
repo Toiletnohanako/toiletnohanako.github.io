@@ -1,159 +1,263 @@
 /* ==========================================
-   MEWMEWKAISEN — FULL SCREEN ASCII SIGNAL
-   Fixed background / Glitch flicker
+MEWMEWKAISEN
+FULL SCREEN ASCII BACKGROUND
+Retro Denpa / Glitch Signal
 ========================================== */
 
+* {
+    box-sizing: border-box;
+    }
+
 body.home-page {
-    background: #d9f4f5;
-    position: relative;
-    isolation: isolate;
+margin: 0;
+min-height: 100vh;
+background: #d9f4f5;
+position: relative;
+isolation: isolate;
+overflow-x: hidden;
 }
 
-/* Make sure the actual website content stays above the ASCII */
-body.home-page .home {
-    position: relative;
-    z-index: 2;
+/* ==========================================
+ASCII BACKGROUND
+========================================== */
+
+.denpa-background {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
+pointer-events: none;
+z-index: 0;
 }
 
-/* FULL SCREEN ASCII TEXTURE */
-body.home-page::before {
-    content:
-"ｍｅｗｍｅｗｋａｉｓｅｎ　みゅみゅ回線　みゅｍｅｗ回線　ｋａｉｓｅｎ\n"
-"みゅみゅ回線　ｍｅｗｍｅｗ　みゅみゅ　ｋａｉｓｅｎ　回線\n"
-"ｍｍ　ｍ　ｅｅｅ　ｗｗｗ　ｍｍ　ｍ　ｅｅｅ　ｗｗｗ　ｋｋｋ　ａａａ\n"
-"みみみみ　ゅゅゅゅ　みみみみ　ゅゅゅゅ　回回回回　線線線線\n"
-"ｍｅｗｍｅｗｋａｉｓｅｎ　みゅみゅ回線　ｍｅｗみゅｋａｉｓｅｎ\n"
-"み　み　みゅ　ゅ　み　み　みゅ　ゅ　回　回　線　線　回線\n"
-"ｍｍｍ　ｅｅｅ　ｗｗｗ　ｍｍｍ　ｅｅｅ　ｗｗｗ　みゅみゅ\n"
-"みゅみゅ回線　みゅみゅ回線　ｍｅｗｍｅｗ　ｋａｉｓｅｎ\n"
-"回回回回回回　線線線線線線　みみみみ　ゅゅゅゅ\n"
-"ｍｅｗ　みゅ　ｍｅｗ　みゅ　ｍｅｗ　みゅ　回線　回線\n"
-"みゅみゅ回線　ｍｅｗｍｅｗｋａｉｓｅｎ　みゅみゅ回線\n"
-"ｍ　ｍ　ｅ　ｅ　ｗ　ｗ　ｍ　ｍ　ｅ　ｅ　ｗ　ｗ　ｋ　ａｉ\n"
-"みみみみ　ゅゅゅゅ　回回回回　線線線線　みみみみ　ゅゅ\n"
-"ｍｅｗｍｅｗｋａｉｓｅｎ　みゅみゅ回線　ｍｅｗｍｅｗ\n"
-"みゅ　みゅ　みゅ　回　線　回　線　みゅ　みゅ　みゅ\n"
-"ｍｍｍｍ　ｅｅｅｅ　ｗｗｗｗ　みゅみゅ回線　ｋａｉｓｅｎ\n"
-"みゅみゅ回線　ｍｅｗｍｅｗ　みゅみゅ回線　ｍｅｗｍｅｗ\n"
-"回線　回線　ｍｅｗｍｅｗｋａｉｓｅｎ　みゅみゅ回線\n";
+/* Preserve the original ASCII layout */
 
-    position: fixed;
-    inset: -15px;
-    z-index: 0;
-    pointer-events: none;
+.ascii-art {
+position: absolute;
+display: block;
+width: max-content;
+max-width: none;
+margin: 0;
+padding: 0;
 
-    display: block;
-    overflow: hidden;
+white-space: pre;
+overflow: visible;
+font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", monospace;
+font-size: clamp(5px, 0.58vw, 9px);
+font-weight: bold;
+line-height: 1.35;
+letter-spacing: 0;
+color: #438f9e;
+opacity: 0.15;
+user-select: none;
+pointer-events: none;
+animation: signal-flicker 8s steps(1, end) infinite;
 
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    word-break: break-all;
-
-    font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", monospace;
-    font-size: clamp(10px, 1vw, 15px);
-    font-weight: bold;
-    line-height: 1.65;
-    letter-spacing: 3px;
-
-    color: #438f9e;
-    opacity: 0.16;
-
-    animation: ascii-signal 7s steps(1, end) infinite;
 }
 
-/* SECOND LAYER — SMALLER, OFFSET SIGNAL */
-body.home-page::after {
-    content:
-"みゅｍｅｗ回線　ｍｅｗみゅｋａｉｓｅｎ　みゅみゅ\n"
-"ｍｅｗｍｅｗｋａｉｓｅｎ　回線　みゅみゅ回線\n"
-"ｋａｉｓｅｎ　みゅみゅ　ｍｅｗｍｅｗ　回線\n"
-"みゅみゅ回線　ｍｅｗｍｅｗｋａｉｓｅｎ\n"
-"ｍｅｗｍｅｗ　みゅみゅ　回線　ｋａｉｓｅｎ\n"
-"みゅみゅ回線　ｍｅｗｍｅｗ　みゅみゅ回線\n";
+/* Different positions and scales */
 
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-
-    white-space: pre-wrap;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-
-    font-family: monospace;
-    font-size: 13px;
-    font-weight: bold;
-    line-height: 2.4;
-    letter-spacing: 5px;
-
-    color: #55a99e;
-    opacity: 0.08;
-
-    animation: ascii-secondary-glitch 11s steps(1, end) infinite;
+.art-main {
+top: 2%;
+left: -2%;
+transform: scale(0.55);
+transform-origin: top left;
+opacity: 0.15;
+animation-delay: 0s;
 }
 
-/* RANDOM-LOOKING SIGNAL FLICKER */
-@keyframes ascii-signal {
-    0%, 76%, 78%, 100% {
-        opacity: 0.16;
-        filter: brightness(1);
-        transform: translateX(0);
-        clip-path: inset(0);
-    }
-
-    77% {
-        opacity: 0.04;
-        filter: brightness(0.6);
-    }
-
-    79% {
-        opacity: 0.28;
-        filter: brightness(1.8);
-        transform: translateX(3px);
-        clip-path: inset(20% 0 60% 0);
-    }
-
-    80% {
-        opacity: 0.10;
-        transform: translateX(-2px);
-        clip-path: inset(70% 0 10% 0);
-    }
-
-    81% {
-        opacity: 0.20;
-        transform: translateX(0);
-        clip-path: inset(0);
-    }
+.art-upper {
+top: -7%;
+left: 38%;
+transform: scale(0.38);
+transform-origin: top left;
+opacity: 0.10;
+animation-delay: -3s;
 }
 
-@keyframes ascii-secondary-glitch {
-    0%, 63%, 65%, 100% {
-        opacity: 0.08;
-        filter: brightness(1);
-    }
-
-    64% {
-        opacity: 0.02;
-    }
-
-    66% {
-        opacity: 0.20;
-        filter: brightness(2);
-    }
-
-    67% {
-        opacity: 0.05;
-    }
-
-    68% {
-        opacity: 0.11;
-    }
+.art-right {
+top: 25%;
+left: 72%;
+transform: scale(0.40);
+transform-origin: top left;
+opacity: 0.12;
+animation-delay: -5s;
 }
 
-/* Keep background static for users who prefer reduced motion */
+.art-bottom {
+top: 72%;
+left: 12%;
+transform: scale(0.48);
+transform-origin: top left;
+opacity: 0.13;
+animation-delay: -2s;
+}
+
+.art-left {
+top: 38%;
+left: -28%;
+transform: scale(0.42);
+transform-origin: top left;
+opacity: 0.11;
+animation-delay: -6s;
+}
+
+.art-small {
+top: 58%;
+left: 58%;
+transform: scale(0.32);
+transform-origin: top left;
+opacity: 0.10;
+animation-delay: -4s;
+}
+
+/* ==========================================
+GLITCH FLICKER
+No drifting, no floating, no movement.
+========================================== */
+
+@keyframes signal-flicker {
+
+0%, 72%, 74%, 100% {
+    filter: brightness(1);
+}
+73% {
+    filter: brightness(1.8);
+}
+75% {
+    opacity: 0.04;
+    filter: brightness(0.7);
+}
+76% {
+    filter: brightness(1.6);
+}
+77% {
+    opacity: 0.18;
+    filter: brightness(1);
+}
+
+}
+
+/* ==========================================
+WEBSITE CONTENT — ALWAYS ABOVE BACKGROUND
+========================================== */
+
+.home {
+position: relative;
+z-index: 2;
+
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 50px 20px;
+
+}
+
+/* Logo — keep the current size */
+
+.home-logo {
+width: min(43vw, 440px);
+margin-bottom: 55px;
+}
+
+.home-logo img {
+display: block;
+width: 100%;
+height: auto;
+}
+
+/* Navigation */
+
+.main-nav {
+display: flex;
+align-items: center;
+justify-content: center;
+flex-wrap: wrap;
+gap: 17px;
+
+font-family: "Press Start 2P", monospace;
+font-size: 10px;
+color: #426b83;
+
+}
+
+.main-nav a {
+color: #426b83;
+text-decoration: none;
+transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+color: #68b9a9;
+}
+
+.main-nav span {
+color: #79b9b4;
+}
+
+/* Bottom text */
+
+.dream-text {
+margin-top: 58px;
+
+font-family: "Press Start 2P", monospace;
+font-size: 10px;
+letter-spacing: 1px;
+color: #8aafb9;
+opacity: 0.8;
+animation: dream-blink 5s steps(1, end) infinite;
+
+}
+
+@keyframes dream-blink {
+0%, 90%, 100% {
+opacity: 0.8;
+}
+
+91% {
+    opacity: 0.2;
+}
+93% {
+    opacity: 0.9;
+}
+94% {
+    opacity: 0.35;
+}
+
+}
+
+/* ==========================================
+MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+.home-logo {
+    width: min(78vw, 380px);
+    margin-bottom: 40px;
+}
+.main-nav {
+    gap: 10px;
+    font-size: 8px;
+}
+.dream-text {
+    margin-top: 45px;
+    font-size: 8px;
+}
+.ascii-art {
+    font-size: 5px;
+}
+
+}
+
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
-    body.home-page::before,
-    body.home-page::after {
-        animation: none;
-    }
+.ascii-art,
+.dream-text {
+animation: none;
+}
 }
