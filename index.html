@@ -11,15 +11,15 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=21">
+    <link rel="stylesheet" href="styles.css?v=23">
 </head>
 
 <body class="home-page">
 
-    <!-- BACKGROUND WORLD -->
+    <!-- BACKGROUND -->
     <div class="denpa-background" aria-hidden="true">
 
-        <!-- ORIGINAL BRAND ASCII ART -->
+        <!-- ORIGINAL BRAND ASCII -->
         <pre id="original-art" class="ascii-art">
 ｀　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　回回回回回回回回回回回　　　線　　　　　線
 　　みみみみ　　　　　　　　　　　　　　　　　　　　　　みみみみ　　　　　　　　　　　　　　　　　　　　回　　　　　　　　　回　　　線　線　線線線線線
@@ -33,6 +33,21 @@
 みみ　　　　　み　　　　　　　　　　　ゅ　　　　　　みみ　　　　　み　　　　　　　　　　　ゅ　　　　　　回　　　　　　　　　回　　線　線　　線　線　線
 　　　　　みみ　　　　　　　　　　ゅゅ　　　　　　　　　　　　みみ　　　　　　　　　　ゅゅ　　　　　　　回回回回回回回回回回回　　　　線　線　線線　　線
         </pre>
+
+        <!-- KAOMOJI DECORATION -->
+        <div class="kaomoji-layer">
+
+            <span class="face face-1">( ꩜ ᯅ ꩜;)</span>
+            <span class="face face-2">(՞⸝⸝> ̫ <⸝⸝՞)</span>
+            <span class="face face-3">( ̳- ·̫ - ̳ˆ )◞</span>
+            <span class="face face-4">( ᵕ̩̩ㅅᵕ̩̩ )</span>
+
+            <span class="symbol symbol-1">♡</span>
+            <span class="symbol symbol-2">✧</span>
+            <span class="symbol symbol-3">✧</span>
+            <span class="symbol symbol-4">♡</span>
+
+        </div>
 
     </div>
 
@@ -59,35 +74,28 @@
     </main>
 
 
-    <!-- ASCII REPEATING SYSTEM -->
+    <!-- ORDERED ASCII GRID -->
     <script>
         const original = document.getElementById("original-art");
         const background = document.querySelector(".denpa-background");
 
         const positions = [
-            ["art-1", "0%", "0%"],
-            ["art-2", "48%", "0%"],
-
-            ["art-3", "0%", "32%"],
-            ["art-4", "48%", "32%"],
-
-            ["art-5", "0%", "64%"],
-            ["art-6", "48%", "64%"],
-
-            ["art-7", "25%", "16%"],
-            ["art-8", "72%", "16%"],
-
-            ["art-9", "25%", "48%"],
-            ["art-10", "72%", "48%"],
-
-            ["art-11", "25%", "80%"],
-            ["art-12", "72%", "80%"]
+            ["art-1", "50%", "4%"],
+            ["art-2", "0%", "36%"],
+            ["art-3", "50%", "36%"],
+            ["art-4", "0%", "68%"],
+            ["art-5", "50%", "68%"]
         ];
+
+        original.classList.add("art-original");
+        original.style.left = "0%";
+        original.style.top = "4%";
 
         positions.forEach(([className, left, top]) => {
             const copy = original.cloneNode(true);
 
             copy.removeAttribute("id");
+            copy.classList.remove("art-original");
             copy.classList.add(className);
 
             copy.style.left = left;
