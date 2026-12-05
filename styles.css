@@ -1,9 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-/* =========================================
-   GLOBAL
-   ========================================= */
-
 * {
     box-sizing: border-box;
 }
@@ -18,9 +14,9 @@ body {
     font-family: "Courier New", monospace;
 }
 
-/* =========================================
-   HOMEPAGE
-   ========================================= */
+/* =====================================
+   HOMEPAGE BACKGROUND
+===================================== */
 
 body.home-page {
     min-height: 100vh;
@@ -29,219 +25,240 @@ body.home-page {
     overflow-x: hidden;
 }
 
-/* =========================================
-   DENPA BACKGROUND
-   ========================================= */
+/* =====================================
+   DENPA ASCII BACKGROUND
+===================================== */
 
 .denpa-background {
     position: fixed;
-    inset: -5%;
-    width: 110%;
-    height: 110vh;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
 }
 
-/* Common ASCII style */
-
-.ascii {
+.ascii-art {
     position: absolute;
     margin: 0;
     white-space: pre;
+    width: max-content;
+    max-width: none;
+
     font-family: "Courier New", monospace;
+    font-size: 13px;
     font-weight: bold;
-    line-height: 1.15;
-    letter-spacing: 1px;
+    line-height: 1.25;
+    letter-spacing: 0;
+
+    color: #398eaa;
     user-select: none;
     will-change: transform, opacity;
 }
 
-/* Layer 1 */
+/* Original art */
 
-.ascii-one {
-    top: -4%;
-    left: -8%;
-    font-size: clamp(11px, 1.15vw, 17px);
-    color: #398eaa;
-    opacity: 0.23;
-
-    text-shadow:
-        180px 100px 0 rgba(57, 142, 170, 0.12),
-        420px 260px 0 rgba(57, 142, 170, 0.13),
-        700px 80px 0 rgba(57, 142, 170, 0.10),
-        950px 420px 0 rgba(57, 142, 170, 0.12),
-        300px 650px 0 rgba(57, 142, 170, 0.12);
-
-    animation: glitch-one 23s ease-in-out infinite;
+#original-art {
+    display: none;
 }
 
-/* Layer 2 */
+/* Main layer */
 
-.ascii-two {
-    top: 15%;
-    right: -12%;
-    font-size: clamp(12px, 1.25vw, 18px);
+.art-main {
+    top: 8%;
+    left: -12%;
+    opacity: 0.20;
+    transform-origin: center;
+    animation: drift-main 38s ease-in-out infinite;
+}
+
+/* Upper layer */
+
+.art-upper {
+    top: -5%;
+    left: 35%;
+    font-size: 10px;
     color: #55a99e;
-    opacity: 0.24;
-
-    text-shadow:
-        -300px 150px 0 rgba(85, 169, 158, 0.13),
-        -600px 350px 0 rgba(85, 169, 158, 0.12),
-        -150px 550px 0 rgba(85, 169, 158, 0.10),
-        -800px 650px 0 rgba(85, 169, 158, 0.12);
-
-    animation: glitch-two 31s ease-in-out infinite;
+    opacity: 0.18;
+    animation: drift-upper 29s ease-in-out infinite;
 }
 
-/* Layer 3 */
+/* Right layer */
 
-.ascii-three {
-    bottom: -8%;
-    left: 5%;
-    font-size: clamp(12px, 1.15vw, 17px);
+.art-right {
+    top: 22%;
+    left: 65%;
+    font-size: 12px;
     color: #398eaa;
-    opacity: 0.23;
-
-    text-shadow:
-        250px -400px 0 rgba(57, 142, 170, 0.12),
-        600px -250px 0 rgba(57, 142, 170, 0.13),
-        850px -500px 0 rgba(57, 142, 170, 0.11),
-        400px -700px 0 rgba(57, 142, 170, 0.12);
-
-    animation: glitch-three 27s ease-in-out infinite;
+    opacity: 0.17;
+    animation: drift-right 33s ease-in-out infinite;
 }
 
-/* Layer 4 */
+/* Bottom layer */
 
-.ascii-four {
-    top: 5%;
-    right: 2%;
-    font-size: clamp(14px, 1.5vw, 21px);
-    line-height: 2;
-    letter-spacing: 5px;
-    color: #65a99d;
+.art-bottom {
+    top: 65%;
+    left: 15%;
+    font-size: 11px;
+    color: #55a99e;
     opacity: 0.19;
-
-    text-shadow:
-        -250px 250px 0 rgba(101, 169, 157, 0.14),
-        -500px 500px 0 rgba(101, 169, 157, 0.11),
-        -700px 100px 0 rgba(101, 169, 157, 0.12);
-
-    animation: glitch-four 13s steps(5, end) infinite;
+    animation: drift-bottom 42s ease-in-out infinite;
 }
 
-/* =========================================
-   EXTRA GLITCH MOVEMENT
-   ========================================= */
+/* Left layer */
 
-@keyframes glitch-one {
-    0%, 100% {
-        transform: translate(0, 0) rotate(-3deg);
-    }
-
-    20% {
-        transform: translate(15px, -10px) rotate(-2deg);
-    }
-
-    40% {
-        transform: translate(-10px, 8px) rotate(-4deg);
-    }
-
-    60% {
-        transform: translate(20px, 15px) rotate(-2deg);
-    }
-
-    62% {
-        transform: translate(-8px, -5px) rotate(-3deg) skewX(3deg);
-    }
-
-    64% {
-        transform: translate(0, 0) rotate(-3deg);
-    }
-
-    80% {
-        transform: translate(-15px, 5px) rotate(-2deg);
-    }
+.art-left {
+    top: 42%;
+    left: -45%;
+    font-size: 15px;
+    color: #65a99d;
+    opacity: 0.16;
+    animation: drift-left 35s ease-in-out infinite;
 }
 
-@keyframes glitch-two {
+/* Small background layer */
+
+.art-small {
+    top: 75%;
+    left: 60%;
+    font-size: 8px;
+    color: #398eaa;
+    opacity: 0.18;
+    animation: drift-small 25s ease-in-out infinite;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes drift-main {
     0%, 100% {
-        transform: translate(0, 0) rotate(4deg);
+        transform: translate(0, 0) rotate(-3deg);
     }
 
     30% {
-        transform: translate(-20px, 15px) rotate(2deg);
+        transform: translate(25px, 15px) rotate(-1deg);
     }
 
     50% {
-        transform: translate(10px, -20px) rotate(5deg);
+        transform: translate(-15px, -8px) rotate(-4deg);
     }
 
     52% {
-        transform: translate(25px, -5px) rotate(3deg) skewY(4deg);
+        transform: translate(18px, 3px) rotate(-2deg) skewX(3deg);
     }
 
     54% {
-        transform: translate(0, 0) rotate(4deg);
-    }
-
-    75% {
-        transform: translate(-12px, -15px) rotate(3deg);
-    }
-}
-
-@keyframes glitch-three {
-    0%, 100% {
-        transform: translate(0, 0) rotate(-2deg);
-    }
-
-    25% {
-        transform: translate(20px, -15px) rotate(-4deg);
-    }
-
-    50% {
-        transform: translate(-15px, 10px) rotate(-1deg);
-    }
-
-    70% {
-        transform: translate(10px, 20px) rotate(-3deg);
-    }
-}
-
-@keyframes glitch-four {
-    0%, 100% {
-        opacity: 0.13;
-        transform: translate(0, 0) rotate(3deg);
-    }
-
-    20% {
-        opacity: 0.24;
-    }
-
-    40% {
-        opacity: 0.16;
-        transform: translate(-10px, 8px) rotate(2deg);
-    }
-
-    42% {
-        opacity: 0.28;
-        transform: translate(12px, -5px) rotate(4deg) skewX(5deg);
-    }
-
-    44% {
-        opacity: 0.13;
-        transform: translate(0, 0) rotate(3deg);
+        transform: translate(0, 0) rotate(-3deg);
     }
 
     80% {
-        opacity: 0.22;
+        transform: translate(12px, -18px) rotate(-2deg);
     }
 }
 
-/* =========================================
-   HOMEPAGE LAYOUT
-   ========================================= */
+@keyframes drift-upper {
+    0%, 100% {
+        transform: translate(0, 0) rotate(2deg);
+        opacity: 0.15;
+    }
+
+    35% {
+        transform: translate(-25px, 20px) rotate(4deg);
+        opacity: 0.23;
+    }
+
+    60% {
+        transform: translate(15px, -12px) rotate(1deg);
+    }
+
+    62% {
+        transform: translate(-8px, 5px) skewX(-4deg);
+        opacity: 0.28;
+    }
+
+    64% {
+        transform: translate(0, 0) rotate(2deg);
+    }
+}
+
+@keyframes drift-right {
+    0%, 100% {
+        transform: translate(0, 0) rotate(3deg);
+    }
+
+    25% {
+        transform: translate(-20px, 15px) rotate(1deg);
+    }
+
+    50% {
+        transform: translate(12px, -20px) rotate(4deg);
+    }
+
+    75% {
+        transform: translate(-15px, 10px) rotate(2deg);
+    }
+}
+
+@keyframes drift-bottom {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-2deg);
+        opacity: 0.16;
+    }
+
+    40% {
+        transform: translate(25px, -20px) rotate(-4deg);
+        opacity: 0.24;
+    }
+
+    70% {
+        transform: translate(-15px, 10px) rotate(-1deg);
+    }
+}
+
+@keyframes drift-left {
+    0%, 100% {
+        transform: translate(0, 0) rotate(2deg);
+    }
+
+    30% {
+        transform: translate(25px, -15px) rotate(4deg);
+    }
+
+    60% {
+        transform: translate(-10px, 20px) rotate(1deg);
+    }
+}
+
+@keyframes drift-small {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-2deg);
+        opacity: 0.13;
+    }
+
+    30% {
+        transform: translate(-20px, -15px) rotate(1deg);
+        opacity: 0.25;
+    }
+
+    50% {
+        transform: translate(10px, 12px) rotate(-3deg);
+    }
+
+    52% {
+        transform: translate(-8px, 0) skewY(5deg);
+        opacity: 0.30;
+    }
+
+    54% {
+        transform: translate(0, 0) rotate(-2deg);
+    }
+}
+
+/* =====================================
+   HOMEPAGE CONTENT
+===================================== */
 
 .home {
     min-height: 100vh;
@@ -257,9 +274,7 @@ body.home-page {
     padding: 50px 20px;
 }
 
-/* =========================================
-   LOGO
-   ========================================= */
+/* LOGO */
 
 .home-logo {
     width: min(43vw, 440px);
@@ -272,9 +287,7 @@ body.home-page {
     height: auto;
 }
 
-/* =========================================
-   NAVIGATION
-   ========================================= */
+/* NAVIGATION */
 
 .main-nav {
     display: flex;
@@ -301,17 +314,13 @@ body.home-page {
     color: #77b9ad;
 }
 
-/* =========================================
-   BOTTOM TEXT
-   ========================================= */
+/* BOTTOM TEXT */
 
 .dream-text {
     margin-top: 70px;
-
     font-family: "Press Start 2P", monospace;
     font-size: 10px;
     color: #6b9bad;
-
     letter-spacing: 1px;
     animation: dream-blink 4s ease-in-out infinite;
 }
@@ -326,9 +335,7 @@ body.home-page {
     }
 }
 
-/* =========================================
-   OTHER PAGES
-   ========================================= */
+/* OTHER PAGES */
 
 body:not(.home-page) {
     background: #d9f4f5;
@@ -340,12 +347,9 @@ body:not(.home-page) {
     padding: 60px 8%;
 }
 
-/* =========================================
-   MOBILE
-   ========================================= */
+/* MOBILE */
 
 @media (max-width: 600px) {
-
     .home {
         padding: 35px 15px;
     }
@@ -365,18 +369,15 @@ body:not(.home-page) {
         font-size: 8px;
     }
 
-    .ascii {
-        font-size: 9px;
+    .ascii-art {
+        font-size: 8px;
     }
 }
 
-/* =========================================
-   REDUCED MOTION
-   ========================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-
-    .ascii,
+    .ascii-art,
     .dream-text {
         animation: none;
     }
