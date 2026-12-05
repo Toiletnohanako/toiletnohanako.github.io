@@ -1,0 +1,575 @@
+/* ==========================================
+   MEWMEWKAISEN — ABOUT
+   DIGITAL ARCHIVE / DENPA WORLD
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body.about-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #d9f4f5;
+    color: #315c78;
+    font-family: Arial, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+/* BACKGROUND */
+
+.about-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-symbol {
+    position: absolute;
+    color: #438f9e;
+    opacity: 0.13;
+    font-family: monospace;
+}
+
+.symbol-a {
+    top: 12%;
+    left: 5%;
+    font-size: 30px;
+}
+
+.symbol-b {
+    top: 25%;
+    right: 8%;
+    font-size: 24px;
+}
+
+.symbol-c {
+    top: 52%;
+    left: 2%;
+    font-size: 16px;
+}
+
+.symbol-d {
+    top: 70%;
+    right: 6%;
+    font-size: 32px;
+}
+
+.symbol-e {
+    top: 88%;
+    left: 18%;
+    font-size: 25px;
+}
+
+.symbol-f {
+    top: 43%;
+    right: 16%;
+    font-size: 20px;
+}
+
+
+/* HEADER */
+
+.site-header {
+    position: relative;
+    z-index: 2;
+
+    width: min(1100px, 90%);
+    margin: 0 auto;
+
+    padding: 24px 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid rgba(49, 92, 120, 0.22);
+}
+
+.header-logo {
+    display: block;
+    width: 115px;
+}
+
+.header-logo img {
+    width: 100%;
+    display: block;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(15px, 3vw, 35px);
+}
+
+.site-nav a {
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(9px, 1vw, 12px);
+
+    color: #426b83;
+    text-decoration: none;
+
+    transition: color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: #55a99e;
+}
+
+
+/* MAIN CONTAINER */
+
+.about-container {
+    position: relative;
+    z-index: 1;
+
+    width: min(1000px, 88%);
+    margin: 0 auto;
+}
+
+
+/* PAGE HEADING */
+
+.page-heading {
+    padding: 65px 0 40px;
+}
+
+.page-index,
+.section-label,
+.block-top,
+.release-status {
+    font-family: "Silkscreen", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #6a9eaa;
+}
+
+.page-heading h1 {
+    margin: 20px 0 0;
+
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(45px, 9vw, 85px);
+    line-height: 1;
+
+    color: #315c78;
+    letter-spacing: -3px;
+}
+
+.heading-japanese {
+    margin-top: 12px;
+    font-size: 20px;
+    letter-spacing: 5px;
+    color: #579da9;
+}
+
+.heading-line {
+    margin-top: 35px;
+    padding: 12px 0;
+
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid rgba(49, 92, 120, 0.25);
+    border-bottom: 1px solid rgba(49, 92, 120, 0.25);
+
+    font-family: "Silkscreen", monospace;
+    font-size: 9px;
+    color: #648e9e;
+}
+
+
+/* SECTION LABEL */
+
+.section-label {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+
+    padding-bottom: 17px;
+    border-bottom: 1px solid rgba(49, 92, 120, 0.25);
+}
+
+.section-label span:first-child {
+    color: #55a99e;
+}
+
+
+/* INTRODUCTION */
+
+.intro-section {
+    padding: 35px 0 65px;
+}
+
+.intro-content {
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: 55px;
+
+    padding-top: 35px;
+}
+
+.intro-content h2 {
+    margin: 0;
+
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(25px, 4vw, 39px);
+    line-height: 1.5;
+
+    color: #315c78;
+}
+
+.intro-content h2 span {
+    font-size: 16px;
+    color: #579da9;
+}
+
+.intro-copy {
+    max-width: 620px;
+}
+
+.intro-copy p {
+    margin: 0 0 19px;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: #426b83;
+}
+
+.intro-signature {
+    margin-top: 20px;
+    font-size: 25px;
+    color: #579da9;
+}
+
+
+/* IDENTITY SECTION */
+
+.identity-section {
+    padding: 30px 0 70px;
+}
+
+.identity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+
+    padding-top: 30px;
+}
+
+.identity-block {
+    min-height: 285px;
+    padding: 25px;
+
+    border: 1px solid rgba(49, 92, 120, 0.35);
+
+    position: relative;
+}
+
+.sound-block {
+    background: rgba(191, 232, 231, 0.42);
+}
+
+.visual-block {
+    background: rgba(222, 220, 244, 0.35);
+}
+
+.block-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.block-top span:last-child {
+    font-size: 20px;
+}
+
+.identity-block h2 {
+    margin: 38px 0 17px;
+
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(17px, 2vw, 23px);
+
+    color: #315c78;
+}
+
+.identity-block p {
+    max-width: 390px;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #426b83;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 25px;
+}
+
+.tag-list span {
+    padding: 7px 9px;
+
+    border: 1px solid rgba(49, 92, 120, 0.28);
+
+    font-family: "Silkscreen", monospace;
+    font-size: 8px;
+
+    color: #426b83;
+}
+
+
+/* DEBUT RELEASE */
+
+.release-section {
+    padding: 30px 0 70px;
+}
+
+.release-content {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 55px;
+
+    align-items: center;
+
+    padding-top: 35px;
+}
+
+.release-art {
+    aspect-ratio: 1 / 1;
+
+    padding: 15px;
+
+    background: #b9e5e6;
+    border: 1px solid rgba(49, 92, 120, 0.35);
+}
+
+.release-art-inner {
+    width: 100%;
+    height: 100%;
+
+    border: 1px dashed rgba(49, 92, 120, 0.55);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.2),
+            rgba(175,220,226,0.3)
+        );
+}
+
+.release-small,
+.release-bottom {
+    font-family: "Silkscreen", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #648e9e;
+}
+
+.release-title {
+    margin: 25px 0 10px;
+
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(55px, 9vw, 90px);
+
+    color: #315c78;
+
+    text-shadow: 4px 4px 0 #a5d7d8;
+}
+
+.release-face {
+    font-size: 24px;
+    color: #579da9;
+}
+
+.release-bottom {
+    position: absolute;
+    bottom: 18px;
+}
+
+.release-info h2 {
+    margin: 20px 0 5px;
+
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(35px, 5vw, 50px);
+
+    color: #315c78;
+}
+
+.release-date {
+    font-family: "Silkscreen", monospace;
+    font-size: 11px;
+    color: #55a99e;
+}
+
+.release-info > p:not(.release-date) {
+    max-width: 390px;
+
+    margin-top: 25px;
+
+    font-size: 15px;
+    line-height: 1.8;
+    color: #426b83;
+}
+
+.release-caption {
+    margin-top: 35px;
+
+    font-family: "Silkscreen", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #6a9eaa;
+}
+
+
+/* FOOTER */
+
+.about-footer {
+    padding: 35px 0 50px;
+
+    border-top: 1px solid rgba(49, 92, 120, 0.25);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-message {
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(10px, 1.5vw, 14px);
+    color: #426b83;
+    text-align: center;
+}
+
+.next-link {
+    margin-top: 28px;
+
+    padding: 13px 18px;
+
+    border: 1px solid #579da9;
+
+    font-family: "Silkscreen", monospace;
+    font-size: 10px;
+
+    color: #315c78;
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+.next-link:hover {
+    background: rgba(120, 185, 181, 0.2);
+}
+
+.next-link span {
+    margin-left: 10px;
+}
+
+.back-home {
+    margin-top: 28px;
+
+    font-family: "Silkscreen", monospace;
+    font-size: 9px;
+
+    color: #648e9e;
+    text-decoration: none;
+}
+
+.footer-decoration {
+    margin-top: 30px;
+    font-size: 15px;
+    color: #579da9;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        width: 92%;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .header-logo {
+        width: 85px;
+    }
+
+    .site-nav {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+        max-width: 230px;
+    }
+
+    .site-nav a {
+        font-size: 9px;
+    }
+
+    .about-container {
+        width: 88%;
+    }
+
+    .page-heading {
+        padding-top: 45px;
+    }
+
+    .heading-line {
+        gap: 15px;
+        font-size: 7px;
+    }
+
+    .intro-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .intro-content h2 {
+        font-size: 28px;
+    }
+
+    .identity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .release-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .release-art {
+        width: min(100%, 380px);
+        margin: 0 auto;
+    }
+
+    .release-info {
+        padding-bottom: 10px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
