@@ -1,263 +1,282 @@
 /* ==========================================
-MEWMEWKAISEN
-FULL SCREEN ASCII BACKGROUND
-Retro Denpa / Glitch Signal
+   MEWMEWKAISEN — DENSE ASCII BACKGROUND
 ========================================== */
 
 * {
     box-sizing: border-box;
-    }
+}
 
 body.home-page {
-margin: 0;
-min-height: 100vh;
-background: #d9f4f5;
-position: relative;
-isolation: isolate;
-overflow-x: hidden;
+    margin: 0;
+    min-height: 100vh;
+    background: #d9f4f5;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
 }
 
-/* ==========================================
-ASCII BACKGROUND
-========================================== */
+/* BACKGROUND LAYER */
 
 .denpa-background {
-position: fixed;
-inset: 0;
-width: 100%;
-height: 100%;
-overflow: hidden;
-pointer-events: none;
-z-index: 0;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
 }
 
-/* Preserve the original ASCII layout */
+/* ASCII ART */
 
 .ascii-art {
-position: absolute;
-display: block;
-width: max-content;
-max-width: none;
-margin: 0;
-padding: 0;
+    position: absolute;
+    display: block;
+    width: max-content;
+    max-width: none;
 
-white-space: pre;
-overflow: visible;
-font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", monospace;
-font-size: clamp(5px, 0.58vw, 9px);
-font-weight: bold;
-line-height: 1.35;
-letter-spacing: 0;
-color: #438f9e;
-opacity: 0.15;
-user-select: none;
-pointer-events: none;
-animation: signal-flicker 8s steps(1, end) infinite;
+    margin: 0;
+    padding: 0;
 
+    white-space: pre;
+    overflow: visible;
+
+    font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", monospace;
+    font-size: clamp(9px, 0.85vw, 14px);
+    font-weight: bold;
+    line-height: 1.35;
+    letter-spacing: 0;
+
+    color: #438f9e;
+    opacity: 0.20;
+
+    user-select: none;
+    pointer-events: none;
+
+    animation: character-glitch 6s steps(1, end) infinite;
 }
 
-/* Different positions and scales */
+/* DIFFERENT SIZES AND POSITIONS */
 
-.art-main {
-top: 2%;
-left: -2%;
-transform: scale(0.55);
-transform-origin: top left;
-opacity: 0.15;
-animation-delay: 0s;
+.art-1 {
+    transform: scale(0.65);
+    transform-origin: top left;
 }
 
-.art-upper {
-top: -7%;
-left: 38%;
-transform: scale(0.38);
-transform-origin: top left;
-opacity: 0.10;
-animation-delay: -3s;
+.art-2 {
+    transform: scale(0.48);
+    transform-origin: top left;
+    animation-delay: -2s;
 }
 
-.art-right {
-top: 25%;
-left: 72%;
-transform: scale(0.40);
-transform-origin: top left;
-opacity: 0.12;
-animation-delay: -5s;
+.art-3 {
+    transform: scale(0.55);
+    transform-origin: top left;
+    animation-delay: -4s;
 }
 
-.art-bottom {
-top: 72%;
-left: 12%;
-transform: scale(0.48);
-transform-origin: top left;
-opacity: 0.13;
-animation-delay: -2s;
+.art-4 {
+    transform: scale(0.72);
+    transform-origin: top left;
+    animation-delay: -1s;
 }
 
-.art-left {
-top: 38%;
-left: -28%;
-transform: scale(0.42);
-transform-origin: top left;
-opacity: 0.11;
-animation-delay: -6s;
+.art-5 {
+    transform: scale(0.58);
+    transform-origin: top left;
+    animation-delay: -3s;
 }
 
-.art-small {
-top: 58%;
-left: 58%;
-transform: scale(0.32);
-transform-origin: top left;
-opacity: 0.10;
-animation-delay: -4s;
+.art-6 {
+    transform: scale(0.48);
+    transform-origin: top left;
+    animation-delay: -5s;
 }
 
-/* ==========================================
-GLITCH FLICKER
-No drifting, no floating, no movement.
-========================================== */
-
-@keyframes signal-flicker {
-
-0%, 72%, 74%, 100% {
-    filter: brightness(1);
-}
-73% {
-    filter: brightness(1.8);
-}
-75% {
-    opacity: 0.04;
-    filter: brightness(0.7);
-}
-76% {
-    filter: brightness(1.6);
-}
-77% {
-    opacity: 0.18;
-    filter: brightness(1);
+.art-7 {
+    transform: scale(0.38);
+    transform-origin: top left;
+    opacity: 0.13;
+    animation-delay: -2.5s;
 }
 
+.art-8 {
+    transform: scale(0.55);
+    transform-origin: top left;
+    animation-delay: -4.5s;
 }
 
-/* ==========================================
-WEBSITE CONTENT — ALWAYS ABOVE BACKGROUND
-========================================== */
+.art-9 {
+    transform: scale(0.45);
+    transform-origin: top left;
+    animation-delay: -1.5s;
+}
+
+.art-10 {
+    transform: scale(0.65);
+    transform-origin: top left;
+    animation-delay: -3.5s;
+}
+
+.art-11 {
+    transform: scale(0.55);
+    transform-origin: top left;
+    animation-delay: -5.5s;
+}
+
+.art-12 {
+    transform: scale(0.42);
+    transform-origin: top left;
+    animation-delay: -0.5s;
+}
+
+/* CHARACTER GLITCH */
+
+@keyframes character-glitch {
+    0%, 82%, 84%, 100% {
+        opacity: 0.20;
+        filter: brightness(1);
+    }
+
+    83% {
+        opacity: 0.05;
+        filter: brightness(0.7);
+    }
+
+    85% {
+        opacity: 0.35;
+        filter: brightness(1.8);
+    }
+
+    86% {
+        opacity: 0.12;
+        filter: brightness(1);
+    }
+
+    87% {
+        opacity: 0.24;
+    }
+}
+
+/* CONTENT ABOVE BACKGROUND */
 
 .home {
-position: relative;
-z-index: 2;
+    position: relative;
+    z-index: 2;
 
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-padding: 50px 20px;
+    min-height: 100vh;
 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 20px;
 }
 
-/* Logo — keep the current size */
+/* LOGO */
 
 .home-logo {
-width: min(43vw, 440px);
-margin-bottom: 55px;
+    width: min(43vw, 440px);
+    margin-bottom: 55px;
 }
 
 .home-logo img {
-display: block;
-width: 100%;
-height: auto;
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-/* Navigation */
+/* NAVIGATION */
 
 .main-nav {
-display: flex;
-align-items: center;
-justify-content: center;
-flex-wrap: wrap;
-gap: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 17px;
 
-font-family: "Press Start 2P", monospace;
-font-size: 10px;
-color: #426b83;
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
 
+    color: #426b83;
 }
 
 .main-nav a {
-color: #426b83;
-text-decoration: none;
-transition: color 0.2s ease;
+    color: #426b83;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .main-nav a:hover {
-color: #68b9a9;
+    color: #68b9a9;
 }
 
 .main-nav span {
-color: #79b9b4;
+    color: #79b9b4;
 }
 
-/* Bottom text */
+/* DREAM TEXT */
 
 .dream-text {
-margin-top: 58px;
+    margin-top: 58px;
 
-font-family: "Press Start 2P", monospace;
-font-size: 10px;
-letter-spacing: 1px;
-color: #8aafb9;
-opacity: 0.8;
-animation: dream-blink 5s steps(1, end) infinite;
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
 
+    color: #8aafb9;
+    opacity: 0.8;
+
+    animation: dream-blink 5s steps(1, end) infinite;
 }
 
 @keyframes dream-blink {
-0%, 90%, 100% {
-opacity: 0.8;
+    0%, 90%, 100% {
+        opacity: 0.8;
+    }
+
+    91% {
+        opacity: 0.2;
+    }
+
+    93% {
+        opacity: 0.9;
+    }
+
+    94% {
+        opacity: 0.35;
+    }
 }
 
-91% {
-    opacity: 0.2;
-}
-93% {
-    opacity: 0.9;
-}
-94% {
-    opacity: 0.35;
-}
-
-}
-
-/* ==========================================
-MOBILE
-========================================== */
+/* MOBILE */
 
 @media (max-width: 600px) {
+    .home-logo {
+        width: min(78vw, 380px);
+        margin-bottom: 40px;
+    }
 
-.home-logo {
-    width: min(78vw, 380px);
-    margin-bottom: 40px;
-}
-.main-nav {
-    gap: 10px;
-    font-size: 8px;
-}
-.dream-text {
-    margin-top: 45px;
-    font-size: 8px;
-}
-.ascii-art {
-    font-size: 5px;
+    .main-nav {
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    .dream-text {
+        margin-top: 45px;
+        font-size: 8px;
+    }
+
+    .ascii-art {
+        font-size: 7px;
+    }
 }
 
-}
-
-/* Accessibility */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-.ascii-art,
-.dream-text {
-animation: none;
-}
+    .ascii-art,
+    .dream-text {
+        animation: none;
+    }
 }
