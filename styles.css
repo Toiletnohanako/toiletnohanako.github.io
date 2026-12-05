@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-/* GLOBAL */
+/* =========================================
+   GLOBAL
+   ========================================= */
 
 * {
     box-sizing: border-box;
@@ -16,7 +18,9 @@ body {
     font-family: "Courier New", monospace;
 }
 
-/* HOMEPAGE */
+/* =========================================
+   HOMEPAGE
+   ========================================= */
 
 body.home-page {
     min-height: 100vh;
@@ -25,17 +29,21 @@ body.home-page {
     overflow-x: hidden;
 }
 
-/* ASCII BACKGROUND */
+/* =========================================
+   DENPA BACKGROUND
+   ========================================= */
 
 .denpa-background {
     position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
+    inset: -5%;
+    width: 110%;
+    height: 110vh;
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
 }
+
+/* Common ASCII style */
 
 .ascii {
     position: absolute;
@@ -43,94 +51,197 @@ body.home-page {
     white-space: pre;
     font-family: "Courier New", monospace;
     font-weight: bold;
-    line-height: 1.25;
+    line-height: 1.15;
     letter-spacing: 1px;
-    color: #398eaa;
     user-select: none;
+    will-change: transform, opacity;
 }
+
+/* Layer 1 */
 
 .ascii-one {
-    top: -20px;
-    left: -40px;
-    font-size: clamp(9px, 1vw, 14px);
-    opacity: 0.19;
-    animation: ascii-float-one 45s ease-in-out infinite;
+    top: -4%;
+    left: -8%;
+    font-size: clamp(11px, 1.15vw, 17px);
+    color: #398eaa;
+    opacity: 0.23;
+
+    text-shadow:
+        180px 100px 0 rgba(57, 142, 170, 0.12),
+        420px 260px 0 rgba(57, 142, 170, 0.13),
+        700px 80px 0 rgba(57, 142, 170, 0.10),
+        950px 420px 0 rgba(57, 142, 170, 0.12),
+        300px 650px 0 rgba(57, 142, 170, 0.12);
+
+    animation: glitch-one 23s ease-in-out infinite;
 }
+
+/* Layer 2 */
 
 .ascii-two {
-    top: 28%;
-    right: -30px;
-    font-size: clamp(10px, 1.1vw, 15px);
+    top: 15%;
+    right: -12%;
+    font-size: clamp(12px, 1.25vw, 18px);
     color: #55a99e;
-    opacity: 0.22;
-    animation: ascii-float-two 55s ease-in-out infinite;
+    opacity: 0.24;
+
+    text-shadow:
+        -300px 150px 0 rgba(85, 169, 158, 0.13),
+        -600px 350px 0 rgba(85, 169, 158, 0.12),
+        -150px 550px 0 rgba(85, 169, 158, 0.10),
+        -800px 650px 0 rgba(85, 169, 158, 0.12);
+
+    animation: glitch-two 31s ease-in-out infinite;
 }
+
+/* Layer 3 */
 
 .ascii-three {
-    bottom: -10px;
-    left: 8%;
-    font-size: clamp(10px, 1vw, 14px);
+    bottom: -8%;
+    left: 5%;
+    font-size: clamp(12px, 1.15vw, 17px);
     color: #398eaa;
-    opacity: 0.20;
-    animation: ascii-float-three 50s ease-in-out infinite;
+    opacity: 0.23;
+
+    text-shadow:
+        250px -400px 0 rgba(57, 142, 170, 0.12),
+        600px -250px 0 rgba(57, 142, 170, 0.13),
+        850px -500px 0 rgba(57, 142, 170, 0.11),
+        400px -700px 0 rgba(57, 142, 170, 0.12);
+
+    animation: glitch-three 27s ease-in-out infinite;
 }
+
+/* Layer 4 */
 
 .ascii-four {
-    top: 10%;
-    right: 3%;
-    font-size: clamp(12px, 1.3vw, 18px);
-    line-height: 2.5;
-    letter-spacing: 4px;
+    top: 5%;
+    right: 2%;
+    font-size: clamp(14px, 1.5vw, 21px);
+    line-height: 2;
+    letter-spacing: 5px;
     color: #65a99d;
-    opacity: 0.17;
-    animation: ascii-flicker 7s ease-in-out infinite alternate;
+    opacity: 0.19;
+
+    text-shadow:
+        -250px 250px 0 rgba(101, 169, 157, 0.14),
+        -500px 500px 0 rgba(101, 169, 157, 0.11),
+        -700px 100px 0 rgba(101, 169, 157, 0.12);
+
+    animation: glitch-four 13s steps(5, end) infinite;
 }
 
-/* BACKGROUND ANIMATIONS */
+/* =========================================
+   EXTRA GLITCH MOVEMENT
+   ========================================= */
 
-@keyframes ascii-float-one {
+@keyframes glitch-one {
     0%, 100% {
-        transform: translate(0, 0);
+        transform: translate(0, 0) rotate(-3deg);
     }
-    50% {
-        transform: translate(20px, 12px);
-    }
-}
 
-@keyframes ascii-float-two {
-    0%, 100% {
-        transform: translate(0, 0);
+    20% {
+        transform: translate(15px, -10px) rotate(-2deg);
     }
-    50% {
-        transform: translate(-18px, -10px);
-    }
-}
 
-@keyframes ascii-float-three {
-    0%, 100% {
-        transform: translate(0, 0);
-    }
-    50% {
-        transform: translate(12px, -15px);
-    }
-}
-
-@keyframes ascii-flicker {
-    0%, 100% {
-        opacity: 0.12;
-    }
     40% {
-        opacity: 0.23;
+        transform: translate(-10px, 8px) rotate(-4deg);
     }
-    50% {
-        opacity: 0.15;
+
+    60% {
+        transform: translate(20px, 15px) rotate(-2deg);
     }
+
+    62% {
+        transform: translate(-8px, -5px) rotate(-3deg) skewX(3deg);
+    }
+
+    64% {
+        transform: translate(0, 0) rotate(-3deg);
+    }
+
     80% {
-        opacity: 0.25;
+        transform: translate(-15px, 5px) rotate(-2deg);
     }
 }
 
-/* HOMEPAGE LAYOUT */
+@keyframes glitch-two {
+    0%, 100% {
+        transform: translate(0, 0) rotate(4deg);
+    }
+
+    30% {
+        transform: translate(-20px, 15px) rotate(2deg);
+    }
+
+    50% {
+        transform: translate(10px, -20px) rotate(5deg);
+    }
+
+    52% {
+        transform: translate(25px, -5px) rotate(3deg) skewY(4deg);
+    }
+
+    54% {
+        transform: translate(0, 0) rotate(4deg);
+    }
+
+    75% {
+        transform: translate(-12px, -15px) rotate(3deg);
+    }
+}
+
+@keyframes glitch-three {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-2deg);
+    }
+
+    25% {
+        transform: translate(20px, -15px) rotate(-4deg);
+    }
+
+    50% {
+        transform: translate(-15px, 10px) rotate(-1deg);
+    }
+
+    70% {
+        transform: translate(10px, 20px) rotate(-3deg);
+    }
+}
+
+@keyframes glitch-four {
+    0%, 100% {
+        opacity: 0.13;
+        transform: translate(0, 0) rotate(3deg);
+    }
+
+    20% {
+        opacity: 0.24;
+    }
+
+    40% {
+        opacity: 0.16;
+        transform: translate(-10px, 8px) rotate(2deg);
+    }
+
+    42% {
+        opacity: 0.28;
+        transform: translate(12px, -5px) rotate(4deg) skewX(5deg);
+    }
+
+    44% {
+        opacity: 0.13;
+        transform: translate(0, 0) rotate(3deg);
+    }
+
+    80% {
+        opacity: 0.22;
+    }
+}
+
+/* =========================================
+   HOMEPAGE LAYOUT
+   ========================================= */
 
 .home {
     min-height: 100vh;
@@ -146,7 +257,9 @@ body.home-page {
     padding: 50px 20px;
 }
 
-/* LOGO */
+/* =========================================
+   LOGO
+   ========================================= */
 
 .home-logo {
     width: min(43vw, 440px);
@@ -159,7 +272,9 @@ body.home-page {
     height: auto;
 }
 
-/* NAVIGATION */
+/* =========================================
+   NAVIGATION
+   ========================================= */
 
 .main-nav {
     display: flex;
@@ -186,13 +301,17 @@ body.home-page {
     color: #77b9ad;
 }
 
-/* BOTTOM TEXT */
+/* =========================================
+   BOTTOM TEXT
+   ========================================= */
 
 .dream-text {
     margin-top: 70px;
+
     font-family: "Press Start 2P", monospace;
     font-size: 10px;
     color: #6b9bad;
+
     letter-spacing: 1px;
     animation: dream-blink 4s ease-in-out infinite;
 }
@@ -201,12 +320,15 @@ body.home-page {
     0%, 100% {
         opacity: 0.85;
     }
+
     50% {
         opacity: 0.45;
     }
 }
 
-/* OTHER PAGES */
+/* =========================================
+   OTHER PAGES
+   ========================================= */
 
 body:not(.home-page) {
     background: #d9f4f5;
@@ -218,7 +340,9 @@ body:not(.home-page) {
     padding: 60px 8%;
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+   ========================================= */
 
 @media (max-width: 600px) {
 
@@ -242,14 +366,16 @@ body:not(.home-page) {
     }
 
     .ascii {
-        font-size: 8px;
-        line-height: 1.4;
+        font-size: 9px;
     }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     .ascii,
     .dream-text {
         animation: none;
