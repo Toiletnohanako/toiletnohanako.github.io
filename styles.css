@@ -1,379 +1,324 @@
 /* ==========================================
-   MEWMEWKAISEN — DENSE ASCII BACKGROUND
+MEWMEWKAISEN
+RETRO RPG / DENPA INTERNET WORLD
 ========================================== */
 
 * {
     box-sizing: border-box;
-}
+    }
+
+/* ==========================================
+PAGE BASE
+========================================== */
 
 body.home-page {
-    margin: 0;
-    min-height: 100vh;
-    background: #d9f4f5;
-    position: relative;
-    isolation: isolate;
-    overflow-x: hidden;
-}
-
-/* BACKGROUND LAYER */
-
-.denpa-background {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* ASCII ART */
-
-.ascii-art {
-    position: absolute;
-    display: block;
-    width: max-content;
-    max-width: none;
-
-    margin: 0;
-    padding: 0;
-
-    white-space: pre;
-    overflow: visible;
-
-    font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", monospace;
-    font-size: clamp(9px, 0.85vw, 14px);
-    font-weight: bold;
-    line-height: 1.35;
-    letter-spacing: 0;
-
-    color: #438f9e;
-    opacity: 0.20;
-
-    user-select: none;
-    pointer-events: none;
-
-    animation: character-glitch 6s steps(1, end) infinite;
-}
-
-/* DIFFERENT SIZES AND POSITIONS */
-
-.art-1 {
-    transform: scale(0.65);
-    transform-origin: top left;
-}
-
-.art-2 {
-    transform: scale(0.48);
-    transform-origin: top left;
-    animation-delay: -2s;
-}
-
-.art-3 {
-    transform: scale(0.55);
-    transform-origin: top left;
-    animation-delay: -4s;
-}
-
-.art-4 {
-    transform: scale(0.72);
-    transform-origin: top left;
-    animation-delay: -1s;
-}
-
-.art-5 {
-    transform: scale(0.58);
-    transform-origin: top left;
-    animation-delay: -3s;
-}
-
-.art-6 {
-    transform: scale(0.48);
-    transform-origin: top left;
-    animation-delay: -5s;
-}
-
-.art-7 {
-    transform: scale(0.38);
-    transform-origin: top left;
-    opacity: 0.13;
-    animation-delay: -2.5s;
-}
-
-.art-8 {
-    transform: scale(0.55);
-    transform-origin: top left;
-    animation-delay: -4.5s;
-}
-
-.art-9 {
-    transform: scale(0.45);
-    transform-origin: top left;
-    animation-delay: -1.5s;
-}
-
-.art-10 {
-    transform: scale(0.65);
-    transform-origin: top left;
-    animation-delay: -3.5s;
-}
-
-.art-11 {
-    transform: scale(0.55);
-    transform-origin: top left;
-    animation-delay: -5.5s;
-}
-
-.art-12 {
-    transform: scale(0.42);
-    transform-origin: top left;
-    animation-delay: -0.5s;
-}
-
-/* CHARACTER GLITCH */
-
-@keyframes character-glitch {
-    0%, 82%, 84%, 100% {
-        opacity: 0.20;
-        filter: brightness(1);
-    }
-
-    83% {
-        opacity: 0.05;
-        filter: brightness(0.7);
-    }
-
-    85% {
-        opacity: 0.35;
-        filter: brightness(1.8);
-    }
-
-    86% {
-        opacity: 0.12;
-        filter: brightness(1);
-    }
-
-    87% {
-        opacity: 0.24;
-    }
-}
-
-/* CONTENT ABOVE BACKGROUND */
-
-.home {
-    position: relative;
-    z-index: 2;
-
-    min-height: 100vh;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    padding: 50px 20px;
-}
-
-/* LOGO */
-
-.home-logo {
-    width: min(43vw, 440px);
-    margin-bottom: 55px;
-}
-
-.home-logo img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-/* NAVIGATION */
-
-.main-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 17px;
-
-    font-family: "Press Start 2P", monospace;
-    font-size: 10px;
-
-    color: #426b83;
-}
-
-.main-nav a {
-    color: #426b83;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.main-nav a:hover {
-    color: #68b9a9;
-}
-
-.main-nav span {
-    color: #79b9b4;
-}
-
-/* DREAM TEXT */
-
-.dream-text {
-    margin-top: 58px;
-
-    font-family: "Press Start 2P", monospace;
-    font-size: 10px;
-    letter-spacing: 1px;
-
-    color: #8aafb9;
-    opacity: 0.8;
-
-    animation: dream-blink 5s steps(1, end) infinite;
-}
-
-@keyframes dream-blink {
-    0%, 90%, 100% {
-        opacity: 0.8;
-    }
-
-    91% {
-        opacity: 0.2;
-    }
-
-    93% {
-        opacity: 0.9;
-    }
-
-    94% {
-        opacity: 0.35;
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .home-logo {
-        width: min(78vw, 380px);
-        margin-bottom: 40px;
-    }
-
-    .main-nav {
-        gap: 10px;
-        font-size: 8px;
-    }
-
-    .dream-text {
-        margin-top: 45px;
-        font-size: 8px;
-    }
-
-    .ascii-art {
-        font-size: 7px;
-    }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    .ascii-art,
-    .dream-text {
-        animation: none;
-    }
+margin: 0;
+min-height: 100vh;
+background: #d9f4f5;
+position: relative;
+isolation: isolate;
+overflow-x: hidden;
 }
 
 /* ==========================================
-   RETRO RPG PIXEL TYPOGRAPHY
-   Inspired by Yume Nikki & Undertale
+ASCII BACKGROUND
 ========================================== */
 
-/* Navigation */
-.home-page .main-nav {
-    display: flex;
-    align-items: center;
+.denpa-background {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
+pointer-events: none;
+z-index: 0;
+}
+
+/* Original ASCII artwork */
+
+.ascii-art {
+position: absolute;
+display: block;
+width: max-content;
+max-width: none;
+
+margin: 0;
+padding: 0;
+white-space: pre;
+overflow: visible;
+font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", monospace;
+font-size: clamp(9px, 0.85vw, 14px);
+font-weight: bold;
+line-height: 1.35;
+letter-spacing: 0;
+color: #438f9e;
+opacity: 0.13;
+user-select: none;
+pointer-events: none;
+animation: character-glitch 8s steps(1, end) infinite;
+
+}
+
+/* ==========================================
+BACKGROUND TILE ARRANGEMENT
+Keep the pattern consistent and spacious
+========================================== */
+
+.art-1 {
+transform: scale(0.42);
+transform-origin: top left;
+}
+
+.art-2 {
+transform: scale(0.42);
+transform-origin: top left;
+animation-delay: -2s;
+}
+
+.art-3 {
+transform: scale(0.42);
+transform-origin: top left;
+animation-delay: -4s;
+}
+
+.art-4 {
+transform: scale(0.42);
+transform-origin: top left;
+animation-delay: -6s;
+}
+
+.art-5 {
+transform: scale(0.42);
+transform-origin: top left;
+animation-delay: -1s;
+}
+
+.art-6 {
+transform: scale(0.42);
+transform-origin: top left;
+animation-delay: -3s;
+}
+
+.art-7 {
+transform: scale(0.34);
+transform-origin: top left;
+opacity: 0.09;
+animation-delay: -5s;
+}
+
+.art-8 {
+transform: scale(0.34);
+transform-origin: top left;
+opacity: 0.09;
+animation-delay: -7s;
+}
+
+.art-9 {
+transform: scale(0.34);
+transform-origin: top left;
+opacity: 0.09;
+animation-delay: -2.5s;
+}
+
+.art-10 {
+transform: scale(0.34);
+transform-origin: top left;
+opacity: 0.09;
+animation-delay: -4.5s;
+}
+
+.art-11 {
+transform: scale(0.34);
+transform-origin: top left;
+opacity: 0.09;
+animation-delay: -6.5s;
+}
+
+.art-12 {
+transform: scale(0.34);
+transform-origin: top left;
+opacity: 0.09;
+animation-delay: -1.5s;
+}
+
+/* ==========================================
+GLITCH SIGNAL
+========================================== */
+
+@keyframes character-glitch {
+0%, 82%, 84%, 100% {
+filter: brightness(1);
+}
+
+83% {
+    filter: brightness(0.75);
+}
+85% {
+    filter: brightness(1.35);
+}
+86% {
+    filter: brightness(0.9);
+}
+87% {
+    filter: brightness(1.1);
+}
+
+}
+
+/* ==========================================
+MAIN CONTENT
+========================================== */
+
+.home {
+position: relative;
+z-index: 2;
+
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 50px 20px;
+
+}
+
+/* ==========================================
+LOGO
+========================================== */
+
+.home-logo {
+width: min(52vw, 540px);
+margin-bottom: 55px;
+}
+
+.home-logo img {
+display: block;
+width: 100%;
+height: auto;
+}
+
+/* ==========================================
+NAVIGATION — PIXEL RPG STYLE
+========================================== */
+
+.main-nav {
+width: min(52vw, 540px);
+
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: nowrap;
+gap: 10px;
+font-family: "Silkscreen", monospace;
+font-size: clamp(14px, 1.5vw, 19px);
+font-weight: 700;
+letter-spacing: 1px;
+color: #426b83;
+
+}
+
+.main-nav a {
+color: #315c78;
+text-decoration: none;
+
+transition:
+    color 0.12s steps(2, end),
+    text-shadow 0.12s steps(2, end);
+text-shadow: 2px 2px 0 rgba(90, 160, 180, 0.15);
+
+}
+
+.main-nav a:hover {
+color: #55a99e;
+
+text-shadow:
+    2px 0 #b6e9d9,
+    -2px 0 #b6e9d9,
+    0 2px #b6e9d9;
+cursor: pointer;
+
+}
+
+.main-nav span {
+color: #78b9b5;
+font-family: “Silkscreen”, monospace;
+font-size: 16px;
+}
+
+/* ==========================================
+IS THIS A DREAM?
+========================================== */
+
+.dream-text {
+margin-top: 55px;
+
+font-family: "Silkscreen", monospace;
+font-size: clamp(13px, 1.2vw, 16px);
+font-weight: 400;
+letter-spacing: 2px;
+color: #648e9e;
+text-shadow: 2px 2px 0 rgba(100, 160, 180, 0.18);
+animation: dream-pixel-flicker 5s steps(1, end) infinite;
+
+}
+
+@keyframes dream-pixel-flicker {
+0%, 91%, 93%, 100% {
+opacity: 0.85;
+transform: translateX(0);
+}
+
+92% {
+    opacity: 0.35;
+    transform: translateX(1px);
+}
+94% {
+    opacity: 1;
+    transform: translateX(-1px);
+}
+
+}
+
+/* ==========================================
+MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+.home {
+    padding: 35px 15px;
+}
+.home-logo {
+    width: min(82vw, 400px);
+    margin-bottom: 40px;
+}
+.main-nav {
+    width: 95%;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 18px;
-
-    margin-top: 55px;
-
-    font-family: "Silkscreen", monospace;
-    font-size: clamp(15px, 1.5vw, 20px);
-    font-weight: 700;
-    letter-spacing: 1px;
+    gap: 10px;
+    font-size: 12px;
+}
+.main-nav span {
+    font-size: 12px;
+}
+.dream-text {
+    margin-top: 45px;
+    font-size: 11px;
+}
+.ascii-art {
+    font-size: 7px;
 }
 
-/* Navigation links */
-.home-page .main-nav a {
-    color: #315c78;
-    text-decoration: none;
-
-    transition:
-        color 0.12s steps(2, end),
-        text-shadow 0.12s steps(2, end);
-
-    text-shadow: 2px 2px 0 rgba(90, 160, 180, 0.15);
 }
 
-/* Hover — RPG selection feeling */
-.home-page .main-nav a:hover {
-    color: #55a99e;
-    text-shadow:
-        2px 0 #b6e9d9,
-        -2px 0 #b6e9d9,
-        0 2px #b6e9d9;
+/* ==========================================
+ACCESSIBILITY
+========================================== */
 
-    cursor: pointer;
+@media (prefers-reduced-motion: reduce) {
+.ascii-art,
+.dream-text {
+animation: none;
 }
-
-/* Plus signs between menu items */
-.home-page .main-nav span {
-    color: #78b9b5;
-    font-family: "Silkscreen", monospace;
-    font-size: 16px;
-}
-
-/* IS THIS A DREAM? */
-.home-page .dream-text {
-    margin-top: 55px;
-
-    font-family: "Silkscreen", monospace;
-    font-size: clamp(13px, 1.2vw, 16px);
-    font-weight: 400;
-    letter-spacing: 2px;
-
-    color: #648e9e;
-
-    text-shadow: 2px 2px 0 rgba(100, 160, 180, 0.18);
-
-    animation: dream-pixel-flicker 5s steps(1, end) infinite;
-}
-
-/* Subtle pixel flicker */
-@keyframes dream-pixel-flicker {
-    0%, 91%, 93%, 100% {
-        opacity: 0.85;
-        transform: translateX(0);
-    }
-
-    92% {
-        opacity: 0.35;
-        transform: translateX(1px);
-    }
-
-    94% {
-        opacity: 1;
-        transform: translateX(-1px);
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .home-page .main-nav {
-        gap: 10px;
-        font-size: 13px;
-    }
-
-    .home-page .dream-text {
-        font-size: 11px;
-    }
 }
