@@ -58,7 +58,7 @@ body {
     width: 84%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 65px 0 130px;
+    padding: 65px 0 100px;
 }
 
 h1 {
@@ -89,13 +89,8 @@ h1 {
 
 .service-item {
     max-width: 480px;
-}
-
-.service-number {
-    font-size: 14px;
-    color: #729ba6;
-    letter-spacing: 1px;
-    margin-bottom: 25px;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.58);
 }
 
 .service-item h2 {
@@ -124,7 +119,9 @@ h1 {
 /* OPEN COLLABORATION */
 
 .open-collab {
-    margin-top: 145px;
+    margin-top: 65px;
+    padding: 42px 35px;
+    background: rgba(255, 255, 255, 0.58);
     text-align: center;
 }
 
@@ -159,6 +156,46 @@ h1 {
 }
 
 
+/* INSTAGRAM */
+
+.instagram-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0 22px;
+}
+
+.instagram-footer a {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #426b83;
+    opacity: 0.75;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.instagram-footer svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.instagram-footer .instagram-dot {
+    fill: currentColor;
+    stroke: none;
+}
+
+.instagram-footer a:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+
 /* MOBILE */
 
 @media (max-width: 650px) {
@@ -182,6 +219,7 @@ h1 {
     .services-container {
         width: 88%;
         padding-top: 45px;
+        padding-bottom: 55px;
     }
 
     .intro {
@@ -190,8 +228,13 @@ h1 {
 
     .service-grid {
         grid-template-columns: 1fr;
-        gap: 65px;
+        gap: 25px;
         margin-top: 70px;
+    }
+
+    .service-item {
+        max-width: none;
+        padding: 30px 25px;
     }
 
     .service-item h2 {
@@ -208,7 +251,8 @@ h1 {
     }
 
     .open-collab {
-        margin-top: 100px;
+        margin-top: 30px;
+        padding: 32px 22px;
     }
 
     .open-description {
@@ -217,5 +261,9 @@ h1 {
 
     .open-collab a {
         font-size: 11px;
+    }
+
+    .instagram-footer {
+        padding: 20px 0 18px;
     }
 }
