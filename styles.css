@@ -27,15 +27,15 @@ body.home-page {
 /* LOGO */
 
 .home-logo {
-    width: min(280px, 65vw);
-    margin-bottom: 75px;
+    width: min(60vw, 750px);
+    margin-bottom: 65px;
 }
 
 .home-logo img {
     display: block;
     width: 100%;
     height: auto;
-    image-rendering: pixelated;
+    image-rendering: auto;
 }
 
 /* NAVIGATION */
